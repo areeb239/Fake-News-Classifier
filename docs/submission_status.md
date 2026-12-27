@@ -10,7 +10,7 @@ The public PBEL program information found so far does not establish the required
 - Report: five-page PDF review draft and editable Markdown source prepared. Institution-specific formatting remains unverified.
 - Website screenshots: captured during local browser testing; they are not yet packaged as image files.
 - Original ISOT dataset: acquired from the University of Victoria research lab for local training; raw articles excluded from repository.
-- Public GitHub repository: published with the student's approval at https://github.com/areeb239/Fake-News-Classifier. GitHub Actions was running at last check; its result must still be verified.
+- Public GitHub repository: published with the student's approval at https://github.com/areeb239/Fake-News-Classifier. GitHub Actions passed four tests on the verified project commit.
 - Netlify deployment: pending user approval and account access.
 - Render deployment: pending user approval and account access.
 - Official internship submission: pending verified instructions and user approval.
