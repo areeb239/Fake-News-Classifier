@@ -80,7 +80,6 @@ The ISOT real class comes from Reuters while fake articles come from other outle
 - H. Ahmed, I. Traore and S. Saad, “[Detecting opinion spams and fake news using text classification](https://doi.org/10.1002/spy2.9),” *Security and Privacy*, 2018.
 - [scikit-learn TF-IDF documentation](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html).
 
-## Submission details
+## Repository and submission details
 
-Author, institution, mentor, cohort deadline, GitHub URL and deployed URLs must be supplied and verified before final submission. See [docs/submission_status.md](docs/submission_status.md).
-
+GitHub repository: [areeb239/Fake-News-Classifier](https://github.com/areeb239/Fake-News-Classifier). Author, institution, mentor, cohort deadline and deployed URLs must be supplied and verified before final submission. See [docs/submission_status.md](docs/submission_status.md).

@@ -53,7 +53,7 @@ The test suite checks text cleanup, saved artifact loading, API metadata, valida
 
 ## Deployment
 
-The frontend is configured for Netlify and the API for Render. Deployment requires a GitHub repository, a configured backend URL in `frontend/js/config.js`, and an `ALLOWED_ORIGINS` value matching the public Netlify origin. These services have not been published from this draft.
+The repository is published at https://github.com/areeb239/Fake-News-Classifier. The frontend is configured for Netlify and the API for Render. Deployment requires a configured backend URL in `frontend/js/config.js` and an `ALLOWED_ORIGINS` value matching the public Netlify origin. The services have not been published from this draft.
 
 ## Limitations and future work
 
