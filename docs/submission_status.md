@@ -7,13 +7,13 @@ The public PBEL program information found so far does not establish the required
 - Local project: created from scratch, trained, tested, and committed locally.
 - Model: Passive Aggressive pipeline trained on the full cleaned ISOT dataset (38,812 articles). The reserved 14-claim external test measured 50.0% accuracy and 0.476 macro F1; this is not reliable fact verification.
 - Notebook: the revised full-data workflow executed all 12 code cells without errors. It preserves the original Decision Tree and metrics as a reproducible baseline.
-- Tests and deployment: verify the revised local API, GitHub Actions, Netlify and Render after publishing this revision.
+- Tests and deployment: six local tests and the GitHub Actions test workflow passed. The live API and website returned matching predictions for the user's Chandrayaan sentence.
 - Report: revised PDF review draft and editable Markdown source prepared. Institution-specific formatting remains unverified.
 - Website screenshots: captured during local browser testing; they are not yet packaged as image files.
 - Original ISOT dataset: acquired from the University of Victoria research lab for local training; raw articles excluded from repository.
-- Public GitHub repository: published with the student's approval at https://github.com/areeb239/Fake-News-Classifier. This reliability revision is pending publication and CI verification.
-- Netlify deployment: public website at https://newslens-fake-news.netlify.app; this reliability revision is pending deployment.
-- Render deployment: public API at https://newslens-fake-news-api.onrender.com; this reliability revision is pending deployment.
+- Public GitHub repository: the reliability revision was published with the student's approval at https://github.com/areeb239/Fake-News-Classifier; GitHub Actions passed.
+- Netlify deployment: the revised public website is live at https://newslens-fake-news.netlify.app. It displays the external test metrics and returned Real for the user's Chandrayaan sentence.
+- Render deployment: the revised public API is live at https://newslens-fake-news-api.onrender.com. Its metrics and Chandrayaan prediction match the local saved pipeline.
 - Official internship submission: pending verified instructions and user approval.
 
 ## Information needed before submission
