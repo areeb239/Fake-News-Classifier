@@ -59,13 +59,26 @@ python -m http.server 5500 --directory frontend
 
 Open `http://localhost:5500`. Swagger documentation is at `http://127.0.0.1:8000/docs`. Obtain the CSVs first as described above. To train on all available rows, omit `--max-per-class`; expect longer training and a larger artifact.
 
+## Run the full Jupyter notebook
+
+The executed [fake_news_detection.ipynb](notebooks/fake_news_detection.ipynb) walks through raw CSV inspection, cleaning, NLTK preprocessing, EDA and word clouds, a leakage-safe TF-IDF split, six classifiers, cross-validation, hyperparameter tuning, held-out evaluation and test predictions. Install its optional dependencies and open it from the repository root:
+
+```powershell
+.venv\Scripts\python -m pip install -r notebooks/requirements.txt
+.venv\Scripts\python -m jupyter notebook notebooks/fake_news_detection.ipynb
+```
+
+Place `Fake.csv` and `True.csv` in `data/` first, or set `ISOT_DATA_DIR` to their folder. The notebook downloads NLTK language resources on first run. It saves a separate pipeline and metrics in `notebooks/artifacts/` so the working FastAPI model remains paired with its original evaluation. Label `0` means Fake and `1` means Real. Predictions describe resemblance to this dataset, not factual correctness.
+
+The executed notebook selected a tuned Decision Tree (`max_depth=15`, `min_samples_leaf=1`): training-fold cross-validation macro F1 **0.9912** and untouched-test accuracy and macro F1 **0.9950** on 1,200 articles. See `notebooks/artifacts/metrics.json` and the notebook outputs for the full measured comparison.
+
 ## API
 
 `POST /predict` accepts JSON like `{"text":"A news headline and article of at least 50 characters and eight words..."}`. It returns `label`, `confidence` (currently `null` because the score is not calibrated), `model` and `disclaimer`. Inputs are limited to 20,000 characters. `/metrics` returns the genuine evaluation JSON. `/model-info` describes the model and data. `/health` reports model availability.
 
 ## Deployment preparation
 
-`netlify.toml` publishes `frontend/`. `render.yaml` installs dependencies and starts `uvicorn backend.main:app`. The model artifact and metrics must be committed before deploying; inspect artifact size and repository terms first. Set `frontend/js/config.js` to the public Render API origin, and set `ALLOWED_ORIGINS` in Render to the exact Netlify site origin. Check `/health`, `/docs`, a real `/predict` response and a browser prediction after deployment. Publishing has not been done yet.
+`netlify.toml` publishes `frontend/`. The Render API is live at [newslens-fake-news-api.onrender.com](https://newslens-fake-news-api.onrender.com); `/health` and `/docs` respond. `frontend/js/config.js` points to that origin, and Render allows the planned Netlify origin through `ALLOWED_ORIGINS`. The Netlify project exists but still needs an authenticated frontend deploy, followed by a browser prediction check.
 
 ## Project files
 

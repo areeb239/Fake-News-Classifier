@@ -1,0 +1,27 @@
+{
+  "selected_model": "Decision Tree (tuned)",
+  "label_mapping": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "train_size": 4800,
+  "test_size": 1200,
+  "cv_f1_macro": 0.9912499612628348,
+  "test_accuracy": 0.995,
+  "test_f1_macro": 0.995,
+  "confusion_matrix": [
+    [
+      597,
+      3
+    ],
+    [
+      3,
+      597
+    ]
+  ],
+  "hyperparameters": {
+    "classifier__max_depth": 15,
+    "classifier__min_samples_leaf": 1
+  },
+  "warning": "Dataset similarity label, not factual verification."
+}
