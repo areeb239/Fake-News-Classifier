@@ -1,0 +1,184 @@
+{
+  "dataset": "ISOT Fake News Dataset",
+  "dataset_source": "University of Victoria ISOT Research Lab",
+  "labels": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "selected_model": "Decision Tree",
+  "selection_rule": "Highest training-fold cross-validation macro F1; test set held out",
+  "sample_limit_per_class": 3000,
+  "train_size": 4800,
+  "test_size": 1200,
+  "eda": {
+    "rows_after_cleaning": 6000,
+    "class_distribution": {
+      "fake": 3000,
+      "real": 3000
+    },
+    "median_words": {
+      "0": 385.0,
+      "1": 364.0
+    },
+    "frequent_words": [
+      [
+        "that",
+        32373
+      ],
+      [
+        "trump",
+        21029
+      ],
+      [
+        "said",
+        18033
+      ],
+      [
+        "with",
+        15946
+      ],
+      [
+        "have",
+        11199
+      ],
+      [
+        "from",
+        10937
+      ],
+      [
+        "this",
+        10521
+      ],
+      [
+        "they",
+        8998
+      ],
+      [
+        "president",
+        7687
+      ],
+      [
+        "would",
+        7549
+      ],
+      [
+        "about",
+        6957
+      ],
+      [
+        "will",
+        6786
+      ],
+      [
+        "their",
+        6089
+      ],
+      [
+        "been",
+        5789
+      ],
+      [
+        "people",
+        5719
+      ]
+    ],
+    "original_rows": {
+      "Fake.csv": 23481,
+      "True.csv": 21417
+    },
+    "missing_values": {
+      "title": 0,
+      "text": 0,
+      "subject": 0,
+      "date": 0,
+      "label": 0
+    },
+    "duplicate_articles_removed": 6069,
+    "conflicting_duplicate_groups": 0
+  },
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_f1_macro_mean": 0.9768744445604597,
+      "cv_f1_macro_std": 0.0018399905843971005,
+      "test_accuracy": 0.9866666666666667,
+      "test_precision_macro": 0.9866666666666667,
+      "test_recall_macro": 0.9866666666666667,
+      "test_f1_macro": 0.9866666666666667,
+      "train_f1_macro": 0.992916646990686
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "cv_f1_macro_mean": 0.9577072277215093,
+      "cv_f1_macro_std": 0.0028099213661033177,
+      "test_accuracy": 0.9608333333333333,
+      "test_precision_macro": 0.9608346134294818,
+      "test_recall_macro": 0.9608333333333333,
+      "test_f1_macro": 0.9608333061342403,
+      "train_f1_macro": 0.9672914267470104
+    },
+    {
+      "model": "Decision Tree",
+      "cv_f1_macro_mean": 0.9912499612628348,
+      "cv_f1_macro_std": 0.0005103121572706477,
+      "test_accuracy": 0.995,
+      "test_precision_macro": 0.995,
+      "test_recall_macro": 0.995,
+      "test_f1_macro": 0.995,
+      "train_f1_macro": 1.0
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1_macro_mean": 0.9818744898047317,
+      "cv_f1_macro_std": 0.0015312971201016077,
+      "test_accuracy": 0.9891666666666666,
+      "test_precision_macro": 0.9892332567488352,
+      "test_recall_macro": 0.9891666666666666,
+      "test_f1_macro": 0.9891662980198632,
+      "train_f1_macro": 0.9995833332609954
+    },
+    {
+      "model": "Passive Aggressive",
+      "cv_f1_macro_mean": 0.9893749020980512,
+      "cv_f1_macro_std": 0.0022244174177666817,
+      "test_accuracy": 0.9958333333333333,
+      "test_precision_macro": 0.995834710651974,
+      "test_recall_macro": 0.9958333333333333,
+      "test_f1_macro": 0.9958333304398128,
+      "train_f1_macro": 1.0
+    },
+    {
+      "model": "Linear SVM",
+      "cv_f1_macro_mean": 0.9893748332486698,
+      "cv_f1_macro_std": 0.0015308736775093235,
+      "test_accuracy": 0.9941666666666666,
+      "test_precision_macro": 0.9941680393556649,
+      "test_recall_macro": 0.9941666666666666,
+      "test_f1_macro": 0.9941666626157379,
+      "train_f1_macro": 1.0
+    }
+  ],
+  "selected_metrics": {
+    "model": "Decision Tree",
+    "cv_f1_macro_mean": 0.9912499612628348,
+    "cv_f1_macro_std": 0.0005103121572706477,
+    "test_accuracy": 0.995,
+    "test_precision_macro": 0.995,
+    "test_recall_macro": 0.995,
+    "test_f1_macro": 0.995,
+    "train_f1_macro": 1.0
+  },
+  "confusion_matrix": [
+    [
+      597,
+      3
+    ],
+    [
+      3,
+      597
+    ]
+  ],
+  "roc_auc": 0.995,
+  "confidence_available": false,
+  "warning": "Dataset labels are source-associated; this model does not verify factual claims."
+}

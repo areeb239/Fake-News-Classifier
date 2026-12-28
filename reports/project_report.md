@@ -1,4 +1,4 @@
-# Fake News Detection Using Machine Learning and NLP
+# NewsLens: Fake News Detection Using Machine Learning and NLP
 
 **IBM PBEL internship project report draft**  
 **Student:** To be supplied  
@@ -6,66 +6,58 @@
 
 ## Abstract
 
-This project demonstrates a web application that classifies English news text using TF-IDF features and a machine learning model. A reproducible training script compares six algorithms using cross-validation, selects a model, and evaluates it on a held-out test set. A FastAPI service loads the saved pipeline and exposes a prediction endpoint, while a responsive HTML, CSS and JavaScript frontend calls that endpoint. The prediction is a dataset similarity estimate, not an independent check of facts.
+NewsLens is a traditional machine learning and NLP application with a FastAPI backend and responsive website. An earlier Decision Tree achieved 99.5% accuracy on a random ISOT holdout, yet marked genuine Chandrayaan-3 and WHO news as Fake. An audit found that `reuters` accounted for about 97.1% of the tree's feature importance. We retrained after removing publisher cues and near duplicates, using the entire cleaned ISOT dataset. Four text representations and seven classical classifiers were compared. A source-linked external validation set selected the model, and a separate external test set measured transfer to newer Indian and global claims. The revised model corrected the two reported examples, but external test accuracy remained only 50%. NewsLens is a text-pattern classifier, not a fact checker.
 
-## Problem statement and objectives
+## Problem and objectives
 
-Online news is difficult to assess at scale. The objective here is to study whether lexical patterns can distinguish the ISOT dataset's fake and real labels, then present the classifier through a working site. Supporting objectives are to measure generalization within that dataset, document limitations, and provide reproducible training and deployment steps.
+The question is whether a classifier trained on labeled news text transfers beyond its source collection. Objectives were to inspect leakage and label mapping, compare classical NLP pipelines, measure out-of-source performance, save the complete pipeline, and display actual results on a working website. No deep learning, transformer or external AI service is used.
 
-## Literature review
+## Data and provenance
 
-Ahmed, Traore and Saad studied text classification for fake news and opinion spam. Their work and the related ISOT dataset motivate an n-gram based baseline. TF-IDF represents term importance, while linear classifiers provide efficient baselines for sparse text. This project compares them with Naive Bayes, a decision tree, a random forest and a passive aggressive classifier.
+The University of Victoria ISOT collection supplies `Fake.csv` (23,481 rows) and `True.csv` (21,417 rows), with `title`, `text`, `subject` and `date`. Label 0 means Fake and label 1 means Real. Reuters articles dominate the Real class; other publishers dominate Fake. Raw articles are excluded from the repository because the source pages do not state clear redistribution terms.
 
-## Dataset
+The reliability audit uses 32 original, hand-paraphrased, evidence-linked claims across Indian and global topics. Matched Real/Fake pairs stay together in one split: 16 validation examples, 14 final test examples and two historical WHO diagnostic examples. Sources include ISRO, WHO, PIB, AFP Fact Check and Associated Press. Several cases concern video or image provenance, which text alone cannot establish. This small challenge set is not representative of all current news.
 
-The University of Victoria ISOT dataset consists of `Fake.csv` and `True.csv` with title, text, subject and date columns. The creators describe mainly 2016–2017 political and world news, with real articles from Reuters and fake articles from multiple other sources. This source relationship may make writing style and publisher identity predictive even when claims are not checked. The original article text stays out of the repository because redistribution terms were not clearly stated. See `data/README.md`.
+## Root cause
 
-## Methodology
+The old model and API used the correct label mapping and the same serialized TF-IDF preprocessing at training and inference. The failure was not a label swap. `reuters` appeared in about 99.8% of cleaned Real articles and 1.2% of cleaned Fake articles, and had about 97.1% tree importance. Old external-test macro F1 was 0.333, with every example predicted Fake. The user's exact Chandrayaan-3 sentence and a WHO-sourced pandemic summary were also predicted Fake.
 
-The training script joins title and text, removes empty and exact duplicate normalized articles, then uses a stratified 80/20 train-test split with seed 42. TF-IDF with unigram and bigram features is fitted within a scikit-learn pipeline, which prevents vocabulary information from the test set entering training. Lowercasing, HTML cleanup, URL normalization and punctuation cleanup are applied consistently. Negation words are retained.
+## Methods
 
-Six models are compared using three-fold stratified cross-validation on the training set. The model with the highest mean cross-validation macro F1 is selected. Its held-out metrics and confusion matrix are written to `results/metrics.json`. The website reads this file through the API.
+The new loader fills missing text, combines title and body, drops short articles, removes 6,001 exact normalized duplicates and 65 conservative near duplicates. Near duplicates use a 64-bit SimHash of the first 160 normalized words, Hamming distance at most 3 and article-length difference at most 20%; paraphrases can remain. The resulting 38,812 articles comprise 17,883 Fake and 20,929 Real. Subject and date are audit fields only; subject categories were source-specific and would leak labels.
 
-The original files contained 23,481 fake and 21,417 real rows. Cleaning removed 6,069 exact normalized duplicates; then 3,000 rows per class were sampled. The resulting train and test sets had 4,800 and 1,200 articles, respectively. The Decision Tree had the highest training-fold mean macro F1 (0.9912) and was selected. Its held-out accuracy, macro precision, macro recall and macro F1 were each 0.9950. Its training macro F1 was 1.0, indicating a perfect fit on the training sample. A high same-dataset score remains vulnerable to the source and time-period biases described below.
+Publisher identifiers, Reuters tags and common web boilerplate are removed inside the saved pipeline. Basic normalization was compared with NLTK tokenization, negation-preserving stopword removal and lemmatization. Bag of Words and TF-IDF each used unigram and bigram features. Feature comparison used 4,000 training-only rows. The full cleaned data entered a stratified 80/20 ISOT split with random state 42: 31,049 training and 7,763 internal test articles. All seven baseline models were fitted on the full training split. Three-fold stratified cross-validation used an 8,000-row training-only subsample, with normalization and vocabulary fitting inside every fold. Two promising families received GridSearchCV tuning, followed by full-training refits.
 
-The held-out ROC-AUC was 0.9950. The application does not show prediction confidence because its probability values were not calibrated.
+The selection rule was highest external-validation macro F1, then highest ISOT training-fold CV macro F1. The external test set was not opened until the model family and parameters were selected.
 
-No missing values were observed in the original four dataset columns. The selected model's confusion matrix had 597 correct fake predictions, 597 correct real predictions and three mistakes in each direction. Frequent words included “trump,” “said,” and “president,” reflecting the political focus of the source material. Figures generated from the sampled dataset are in `results/figures/`.
+## Measured model comparison
 
-## System architecture
+| Model | CV macro F1 | External validation macro F1 | ISOT test macro F1 |
+|---|---:|---:|---:|
+| Logistic Regression | 0.975 | 0.625 | 0.988 |
+| Multinomial Naive Bayes | 0.954 | 0.417 | 0.951 |
+| Complement Naive Bayes | 0.954 | 0.492 | 0.952 |
+| Linear SVM | 0.985 | 0.625 | 0.993 |
+| Passive Aggressive | 0.986 | 0.625 | 0.993 |
+| Decision Tree | 0.927 | 0.564 | 0.949 |
+| Random Forest | 0.963 | 0.333 | 0.942 |
 
-```text
-Browser (HTML/CSS/JavaScript)
-       │ Fetch API: POST /predict
-       ▼
-FastAPI + Pydantic validation
-       │
-       ▼
-Joblib scikit-learn Pipeline
-       │ normalize → TF-IDF → classifier
-       ▼
-Fake/Real pattern label
-```
+NLTK plus TF-IDF had the strongest external validation result in the feature study. Passive Aggressive (PA-I via scikit-learn's `SGDClassifier`) won the model tie-break. Tuning did not improve external validation F1 over its baseline. Its ISOT test accuracy and macro F1 were each about 0.993, but its separate external test accuracy was **0.500** and macro F1 was **0.476**, confusion matrix `[[5, 2], [5, 2]]` with rows as actual Fake and Real. Headline-only external test accuracy was 0.571 and macro F1 was 0.563. Training accuracy of 1.0 versus ISOT test accuracy near 0.993 hides the much larger external generalization failure.
 
-## Testing and evaluation
+The revised model returns Real for the exact Chandrayaan-3 sentence supplied by the user and the WHO-sourced diagnostic. These corrections do not establish reliable factual classification. Coefficients still highlight style and topic proxies such as `washington`, `via`, `video` and `getty` after explicit Reuters tokens are removed. Per-model accuracy, precision, recall, F1, matrices, reports, training time and prediction time are in `results/reliability_metrics.json` and the executed notebook.
 
-The test suite checks text cleanup, saved artifact loading, API metadata, validation errors and a real model-backed prediction. The training script saves EDA and evaluation plots under `results/figures/`. Record the actual test command and outcome after execution; do not substitute claimed results.
+## System and verification
 
-## Deployment
+The website sends article text to FastAPI `/predict`. Pydantic validates input length, and a trusted Joblib pipeline applies the same NLTK preprocessing, TF-IDF vectorization and Passive Aggressive classifier used in training. The label mapping is checked at API startup. `/metrics` supplies actual external-test performance to the site. Direct Python, API and browser prediction paths were compared for the same input. The responsive visual design is unchanged.
 
-The repository is published at https://github.com/areeb239/Fake-News-Classifier. The frontend is configured for Netlify and the API for Render. Deployment requires a configured backend URL in `frontend/js/config.js` and an `ALLOWED_ORIGINS` value matching the public Netlify origin. The services have not been published from this draft.
+## Limitations and conclusion
 
-## Limitations and future work
-
-This classifier may learn publisher, topic and time-period shortcuts. Exact duplicate removal does not eliminate paraphrases or syndicated near-duplicates. Random train-test splits do not measure performance on unseen publishers or current events. Future work should test publisher-held-out and time-based splits, use an independently sourced dataset with clear reuse rights, and evaluate calibrated probabilities before displaying confidence.
-
-## Conclusion
-
-The project offers an end-to-end example of a machine learning model served through a real website. Its scores describe a particular dataset and experimental split. They should not be treated as truth scores for individual news claims.
+The independent test is small, cases are paraphrased, and some require evidence outside the text. ISOT labels are confounded with publisher, topic and 2016–2017 period. Explicit publisher removal cannot erase all stylistic clues. External performance remains near chance. A reliable factuality system would need a larger independently labeled and source-balanced corpus, event- and publisher-grouped evaluation, and access to evidence for each new claim. Neither a model label nor an uncalibrated score is a truth probability. NewsLens is an educational pattern-classification project, not a fact-checking service.
 
 ## References
 
-1. H. Ahmed, I. Traore, and S. Saad, “Detecting opinion spams and fake news using text classification,” *Security and Privacy*, 2018. https://doi.org/10.1002/spy2.9
+1. Ahmed, H., Traore, I., and Saad, S. (2018). “Detecting opinion spams and fake news using text classification.” *Security and Privacy*. https://doi.org/10.1002/spy2.9
 2. University of Victoria ISOT Research Lab, “Fake News Detection Datasets.” https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/
-3. scikit-learn, “TfidfVectorizer.” https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html
-
+3. ISRO, “Chandrayaan-3.” https://www.isro.gov.in/Chandrayaan3.html
+4. WHO, “Director-General's opening remarks at the media briefing on COVID-19, 11 March 2020.” https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020
+5. Evidence URLs for every external claim are recorded in `data/external_claims.jsonl`.

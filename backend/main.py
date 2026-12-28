@@ -30,10 +30,13 @@ async def lifespan(_app: FastAPI):
     if MODEL_PATH.exists() and METRICS_PATH.exists():
         model = joblib.load(MODEL_PATH)
         metadata = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+        if set(map(int, model.classes_)) != {0, 1} or metadata.get("labels") != {"0": "Fake", "1": "Real"}:
+            raise RuntimeError("Model classes and published label mapping disagree")
+        model.predict(["A model startup check with enough words to verify text preprocessing works."])
     yield
 
 
-app = FastAPI(title="News Pattern Classifier API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="News Pattern Classifier API", version="2.0.0", lifespan=lifespan)
 allowed_origins = [x.strip() for x in os.getenv("ALLOWED_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500").split(",") if x.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=allowed_origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
@@ -79,7 +82,10 @@ def metrics():
 def model_info():
     if metadata is None:
         raise HTTPException(status_code=503, detail="Model information unavailable")
-    return {key: metadata[key] for key in ("dataset", "dataset_source", "selected_model", "train_size", "test_size", "labels", "warning")}
+    keys = ("dataset", "dataset_source", "selected_model", "train_size", "test_size",
+            "isot_test_size", "external_validation_size", "external_test_size",
+            "preprocessing", "features", "labels", "warning")
+    return {key: metadata[key] for key in keys if key in metadata}
 
 
 @app.post("/predict", response_model=PredictionResponse)

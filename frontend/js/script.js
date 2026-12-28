@@ -37,19 +37,29 @@ async function loadMetrics() {
     const response = await fetch(`${API}/metrics`);
     if (!response.ok) throw new Error('Metrics unavailable');
     const data = await response.json();
-    const selected = data.selected_metrics;
-    for (const [id, key] of Object.entries({accuracy:'test_accuracy',precision:'test_precision_macro',recall:'test_recall_macro',f1:'test_f1_macro'})) document.getElementById(id).textContent = percent(selected[key]);
+    const external = Boolean(data.external_test);
+    const selected = external ? data.external_test : data.selected_metrics;
+    const metricKeys = external ? {accuracy:'accuracy',precision:'precision_macro',recall:'recall_macro',f1:'f1_macro'} : {accuracy:'test_accuracy',precision:'test_precision_macro',recall:'test_recall_macro',f1:'test_f1_macro'};
+    for (const [id, key] of Object.entries(metricKeys)) document.getElementById(id).textContent = percent(selected[key]);
+    if (external) {
+      document.getElementById('performanceIntro').textContent = 'Scores below come from a small, source-linked external test of recent claims. They are not a guarantee for new articles.';
+      document.getElementById('comparisonTitle').textContent = 'Model comparison · external validation';
+    }
     const comparison = document.getElementById('comparison'); comparison.replaceChildren();
     for (const item of data.comparison) {
       const row = document.createElement('div'); row.className = 'comparison-row';
       const name = document.createElement('span'); name.textContent = item.model;
-      const track = document.createElement('div'); track.className = 'track'; const fill = document.createElement('div'); fill.className = 'fill'; fill.style.width = percent(item.test_f1_macro); track.append(fill);
-      const value = document.createElement('strong'); value.textContent = percent(item.test_f1_macro);
+      const score = external ? item.validation.f1_macro : item.test_f1_macro;
+      const track = document.createElement('div'); track.className = 'track'; const fill = document.createElement('div'); fill.className = 'fill'; fill.style.width = percent(score); track.append(fill);
+      const value = document.createElement('strong'); value.textContent = percent(score);
       row.append(name,track,value); comparison.append(row);
     }
     const matrix = document.getElementById('matrix'); matrix.className = 'matrix'; matrix.replaceChildren();
-    for (const cell of ['', 'Pred Fake', 'Pred Real', 'Actual Fake', ...data.confusion_matrix[0], 'Actual Real', ...data.confusion_matrix[1]]) { const span = document.createElement('span'); span.textContent = cell; if (typeof cell === 'string') span.className = 'axis'; matrix.append(span); }
-    document.getElementById('evaluationNote').textContent = `Selected: ${data.selected_model}. Evaluated on ${data.test_size.toLocaleString()} held-out articles. These scores reflect this dataset, not real-world fact-checking accuracy.`;
+    const cells = external ? data.external_test.confusion_matrix : data.confusion_matrix;
+    for (const cell of ['', 'Pred Fake', 'Pred Real', 'Actual Fake', ...cells[0], 'Actual Real', ...cells[1]]) { const span = document.createElement('span'); span.textContent = cell; if (typeof cell === 'string') span.className = 'axis'; matrix.append(span); }
+    document.getElementById('evaluationNote').textContent = external
+      ? `Selected: ${data.selected_model}. External test: ${data.external_test_size} short claims from separate topics; comparison bars use the external validation set. The text model cannot verify facts or image provenance.`
+      : `Selected: ${data.selected_model}. Evaluated on ${data.test_size.toLocaleString()} held-out articles. These scores reflect this dataset, not real-world fact-checking accuracy.`;
     state.hidden = true; document.getElementById('metricContent').hidden = false;
   } catch { state.textContent = 'Performance data is temporarily unavailable. Please retry when the API is online.'; }
 }
