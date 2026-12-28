@@ -78,7 +78,7 @@ The executed notebook selected a tuned Decision Tree (`max_depth=15`, `min_sampl
 
 ## Deployment preparation
 
-`netlify.toml` publishes `frontend/`. The Render API is live at [newslens-fake-news-api.onrender.com](https://newslens-fake-news-api.onrender.com); `/health` and `/docs` respond. `frontend/js/config.js` points to that origin, and Render allows the planned Netlify origin through `ALLOWED_ORIGINS`. The Netlify project exists but still needs an authenticated frontend deploy, followed by a browser prediction check.
+The [public website](https://newslens-fake-news.netlify.app) is deployed on Netlify and calls the [Render API](https://newslens-fake-news-api.onrender.com). The API's `/health`, `/docs` and `/predict` routes, the Netlify page, browser prediction and CORS origin were checked. The current Netlify deployment was uploaded from the tested `frontend/` files; subsequent frontend changes need another Netlify deployment.
 
 ## Project files
 

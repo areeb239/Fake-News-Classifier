@@ -12,8 +12,8 @@ The public PBEL program information found so far does not establish the required
 - Website screenshots: captured during local browser testing; they are not yet packaged as image files.
 - Original ISOT dataset: acquired from the University of Victoria research lab for local training; raw articles excluded from repository.
 - Public GitHub repository: published with the student's approval at https://github.com/areeb239/Fake-News-Classifier. GitHub Actions passed four tests on the verified project commit.
-- Netlify deployment: project created at https://app.netlify.com/projects/newslens-fake-news; production deploy pending Netlify dashboard sign-in.
-- Render deployment: public API live at https://newslens-fake-news-api.onrender.com; health and API documentation checked.
+- Netlify deployment: public website live at https://newslens-fake-news.netlify.app; a browser prediction and evaluation display were checked.
+- Render deployment: public API live at https://newslens-fake-news-api.onrender.com; health, API documentation, CORS and prediction checked.
 - Official internship submission: pending verified instructions and user approval.
 
 ## Information needed before submission
