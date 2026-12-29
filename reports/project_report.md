@@ -1,7 +1,6 @@
 # NewsLens: Fake News Detection Using Traditional ML and NLP
 
-**IBM PBEL internship report draft**
-**Student, institution, mentor, cohort, and date:** to be supplied and verified.
+An independent machine learning and NLP project
 
 ## Abstract
 

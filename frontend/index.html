@@ -3,21 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An academic NLP project comparing news text with labeled training examples.">
-  <title>NewsLens | News Pattern Classifier</title>
+  <meta name="description" content="NewsLens is an open text classifier for exploring the limits of fake news detection with machine learning.">
+  <title>NewsLens — News text classifier</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><a class="brand" href="#home"><span class="brand-mark">N</span> NewsLens</a><nav aria-label="Main navigation"><a href="#analyze">Analyze</a><a href="#performance">Performance</a><a href="#method">Method</a><a href="#about">About</a></nav><span class="header-note">IBM PBEL project</span></header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="NewsLens home"><span class="brand-symbol" aria-hidden="true">N</span>NewsLens</a>
+      <nav aria-label="Main navigation">
+        <a href="#analyze">Try the model</a>
+        <a href="#examples">Examples</a>
+        <a href="#performance">Results</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-repo" href="https://github.com/areeb239/Fake-News-Classifier" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
   <main id="main">
-    <section class="hero wrap" id="home"><div><p class="eyebrow">MACHINE LEARNING · NATURAL LANGUAGE PROCESSING</p><h1>Read the pattern.<br><em>Question the claim.</em></h1><p class="lead">Explore how a trained text classifier compares a news article with examples labeled fake and real. This is a learning tool, not a fact checker.</p><a class="button primary" href="#analyze">Analyze an article <span aria-hidden="true">↗</span></a></div><div class="hero-card" aria-hidden="true"><div class="orb"></div><div class="hero-card-content"><span>TEXT → SIGNAL</span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Patterns in language,<br>measured with care.</strong></div></div></section>
-    <section class="section pale" id="analyze"><div class="wrap"><div class="section-head"><p class="eyebrow">01 / TRY THE MODEL</p><h2>Analyze news text</h2><p>Paste a headline and article body. Longer context gives the model more to compare.</p></div><div class="analyzer"><label for="newsText">Article text</label><textarea id="newsText" maxlength="20000" placeholder="Paste a news headline and article here (at least 50 characters and 8 words)..."></textarea><div class="input-meta"><span id="counter">0 / 20,000 characters</span><span>English articles · Text only</span></div><div class="examples">Try fictional demo text: <button type="button" class="example" data-example="council">Council meeting</button><button type="button" class="example" data-example="garden">Community garden</button></div><div class="actions"><button id="analyzeButton" class="button primary" type="button">Analyze news</button><button id="clearButton" class="button secondary" type="button">Clear</button></div><p id="status" class="status" role="status" aria-live="polite"></p><div id="result" class="result" hidden><span class="eyebrow">MODEL RESULT</span><h3 id="resultLabel"></h3><p id="resultNote"></p><small id="resultModel"></small></div></div><p class="disclaimer"><strong>Important:</strong> A label means the writing resembles examples in the training dataset. The model does not check evidence or verify factual claims.</p></div></section>
-    <section class="section wrap" id="performance"><div class="section-head"><p class="eyebrow">02 / MEASURED RESULTS</p><h2>Model performance</h2><p id="performanceIntro">Figures below are retrieved from the trained model's evaluation file through the API.</p></div><div id="metricState" class="status">Connecting to the evaluation API…</div><div id="metricContent" hidden><div class="stat-grid"><article><span>Accuracy</span><strong id="accuracy">—</strong></article><article><span>Precision (macro)</span><strong id="precision">—</strong></article><article><span>Recall (macro)</span><strong id="recall">—</strong></article><article><span>F1 (macro)</span><strong id="f1">—</strong></article></div><div class="panel internal-panel" id="internalPanel" hidden><h3>Separate internal ISOT test</h3><p id="internalSummary"></p></div><div class="performance-grid"><div class="panel"><h3 id="comparisonTitle">Model comparison</h3><div id="comparison"></div></div><div class="panel"><h3>Confusion matrix</h3><div id="matrix"></div><p class="caption">Rows: actual label · Columns: predicted label</p></div></div><p class="caption" id="evaluationNote"></p></div></section>
-    <section class="section dark" id="method"><div class="wrap"><div class="section-head"><p class="eyebrow">03 / UNDER THE HOOD</p><h2>How it works</h2><p>One pipeline is used during training and live prediction.</p></div><div class="steps"><article><b>01</b><h3>News input</h3><p>The article text enters the application.</p></article><article><b>02</b><h3>Text cleanup</h3><p>Publisher tags and boilerplate are removed; text cleanup is selected by measured results.</p></article><article><b>03</b><h3>Text features</h3><p>Word, character, number and length features are compared before selection.</p></article><article><b>04</b><h3>Classifier</h3><p>The deployed model returns a text-pattern label. An experimental uncertainty gate is documented in the study.</p></article></div></div></section>
-    <section class="section wrap" id="about"><div class="section-head"><p class="eyebrow">04 / PROJECT CONTEXT</p><h2>About the project</h2></div><div class="about-grid"><div><h3>Purpose</h3><p>This third-year B.Tech IBM PBEL project demonstrates a reproducible NLP classification workflow and a functioning website connected to a FastAPI backend.</p><h3>Dataset</h3><p>The University of Victoria ISOT dataset contains English news articles with source-associated labels, mainly from 2016–2017. Indian fact-check claims support development checks; 184 separately sourced full articles form the final evaluation.</p></div><div><h3>Limitations</h3><p>Publisher style, topic shifts, and factual details remain difficult. The deployed model can still be wrong; its label cannot verify whether an individual claim is true.</p><h3>Technology</h3><p>HTML, CSS, JavaScript, FastAPI, Python, NLTK, scikit-learn, TF-IDF and Joblib.</p></div></div></section>
+    <section class="intro container" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="kicker">NEWSLENS / TEXT CLASSIFICATION</p>
+        <h1 id="page-title">What does a news classifier actually learn?</h1>
+        <p class="intro-lead">Paste a news excerpt and see how a traditional machine learning model labels its writing. The result is a pattern match, not a check of the facts.</p>
+        <a class="text-link" href="#analyze">Try an article <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="intro-note" aria-label="How to read the result">
+        <span class="note-index">01 / READ THIS FIRST</span>
+        <p>A convincing claim can be false. An unusual report can be true.</p>
+        <span>The model sees text. It does not look up sources, dates, images, or evidence.</span>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="analyze" aria-labelledby="analyze-title">
+      <div class="container workspace-grid">
+        <div class="section-aside">
+          <p class="kicker">01 / THE MODEL</p>
+          <h2 id="analyze-title">Analyze an article</h2>
+          <p>Paste a headline and some article text in English. Longer excerpts give the model more context.</p>
+          <p class="aside-note">At least 50 characters and 8 words. Maximum 20,000 characters.</p>
+        </div>
+        <div class="analyzer">
+          <label for="newsText">News text</label>
+          <textarea id="newsText" maxlength="20000" placeholder="Paste the headline and article text here…" aria-describedby="inputHint"></textarea>
+          <div class="field-meta"><span id="inputHint">Use text you have permission to share.</span><span id="counter">0 / 20,000</span></div>
+          <div class="form-actions">
+            <button id="analyzeButton" class="button button-primary" type="button">Analyze text</button>
+            <button id="clearButton" class="button button-secondary" type="button">Clear</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div id="result" class="result" hidden aria-live="polite">
+            <p class="result-kicker">MODEL OUTPUT</p>
+            <h3 id="resultLabel"></h3>
+            <p id="resultNote"></p>
+            <small id="resultModel"></small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="examples" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <div><p class="kicker">02 / INPUT IDEAS</p><h2 id="examples-title">Try an Example</h2></div>
+        <p>Select an example to fill the editor, then choose Analyze text. The source or fictional label describes the example; it does not control the prediction. Even a sourced example may be misclassified.</p>
+      </div>
+      <div class="example-list">
+        <article class="example-item">
+          <div><span class="example-type">Genuine · official source</span><h3>IndiaAI Mission</h3><p>India approved the IndiaAI Mission in March 2024 to support the country's AI ecosystem.</p><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012355" target="_blank" rel="noopener noreferrer">Press Information Bureau <span aria-hidden="true">↗</span></a></div>
+          <button class="example-button" type="button" data-example="indiaai">Use example <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="example-item">
+          <div><span class="example-type">Genuine · official source</span><h3>AI4Bharat at IIT Madras</h3><p>The AI4Bharat lab at IIT Madras develops open tools and datasets for Indian languages.</p><a href="https://ai4bharat.iitm.ac.in/" target="_blank" rel="noopener noreferrer">AI4Bharat, IIT Madras <span aria-hidden="true">↗</span></a></div>
+          <button class="example-button" type="button" data-example="ai4bharat">Use example <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="example-item">
+          <div><span class="example-type fictional">Fictional demonstration</span><h3>Free AI laptops</h3><p>A made-up claim that every Indian citizen will receive a free AI laptop in January 2027.</p></div>
+          <button class="example-button" type="button" data-example="laptops">Use example <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="example-item">
+          <div><span class="example-type fictional">Fictional demonstration</span><h3>Robot teachers law</h3><p>A made-up claim that a new Indian law requires schools to replace teachers with AI robots.</p></div>
+          <button class="example-button" type="button" data-example="teachers">Use example <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section results-section" id="performance" aria-labelledby="performance-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="kicker">03 / EVALUATION</p><h2 id="performance-title">Measured results</h2></div>
+          <p id="performanceIntro">Scores come from the API's saved evaluation file. They describe a test collection, not the accuracy of any individual claim.</p>
+        </div>
+        <p id="metricState" class="status" role="status">Loading evaluation data…</p>
+        <div id="metricContent" hidden>
+          <div class="metric-strip" aria-label="Independent test metrics">
+            <div><span>Accuracy</span><strong id="accuracy">—</strong></div>
+            <div><span>Macro precision</span><strong id="precision">—</strong></div>
+            <div><span>Macro recall</span><strong id="recall">—</strong></div>
+            <div><span>Macro F1</span><strong id="f1">—</strong></div>
+          </div>
+          <div class="internal-summary" id="internalPanel" hidden><strong>Internal ISOT test</strong><p id="internalSummary"></p></div>
+          <div class="results-grid">
+            <div class="results-block"><h3 id="comparisonTitle">Earlier model comparison</h3><div id="comparison"></div></div>
+            <div class="results-block"><h3>Confusion matrix</h3><div id="matrix" class="matrix"></div><p class="caption">Rows: actual label · Columns: predicted label</p></div>
+          </div>
+          <p class="evaluation-note" id="evaluationNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container about-section" id="about">
+      <div class="section-heading"><div><p class="kicker">04 / CONTEXT</p><h2>How it works</h2></div></div>
+      <div class="about-grid">
+        <div><h3>From text to a label</h3><p>NewsLens cleans the input, converts words into TF-IDF features, and passes them to a saved scikit-learn classifier. The FastAPI service uses the same pipeline used in training.</p></div>
+        <div><h3>What the label misses</h3><p>The training data has publisher and time-period biases. The model cannot verify a source or check a date, number, image, or quote. Use primary reporting to check important claims.</p></div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap"><strong>NewsLens</strong><span>Academic demonstration · Verify important claims with trustworthy sources.</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <footer class="site-footer"><div class="container footer-inner"><span class="brand">NewsLens</span><span>Text classification, with its limits in view.</span><a href="#top">Back to top ↑</a></div></footer>
   <script src="js/config.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
