@@ -1,85 +1,47 @@
-# NewsLens — Fake News Detection Using Machine Learning and NLP
+# NewsLens: Fake News Detection with Traditional ML and NLP
 
-A third-year B.Tech IBM PBEL internship project: a real FastAPI prediction service connected to a responsive HTML, CSS and JavaScript website. **This is a text-pattern classifier, not a fact-checking service.** Its labels mean that text resembles examples labeled fake or real in its training dataset.
+NewsLens is an IBM PBEL internship project with a Jupyter notebook, a FastAPI prediction service, and a responsive website. It recognizes patterns learned from labeled news text; it does **not** verify claims against evidence. The deployed model returns a Real/Fake pattern label. A staged experimental model supports **Likely Real**, **Likely Fake**, and **Uncertain**, but was not released because it performed worse on the independent test.
 
-## What is included
+## What the study covers
 
-- Seven reproducible classical ML comparisons, with NLTK/basic normalization and Bag of Words/TF-IDF feature experiments
-- Full cleaned ISOT training, a source-linked external validation/test audit and a saved Joblib pipeline
-- FastAPI routes `/`, `/health`, `/predict`, `/metrics`, `/model-info` and `/docs`
-- A responsive frontend with validation, loading and error states, and live evaluation figures
-- Tests, a Jupyter notebook, report draft and viva guide
+The executed [notebook](notebooks/fake_news_detection.ipynb) starts with raw data inspection, missing values and duplicates, label mapping, source leakage, exploratory plots, and text preprocessing. It compares basic normalization, NLTK lemmatization, number-preserving lemmatization, and stemming. Representations include Bag of Words, word and character TF-IDF, unigrams and bigrams, a word/character FeatureUnion, and simple numeric/text signals. Nine classical models are compared: Logistic Regression, Multinomial and Complement Naive Bayes, Linear SVM, Passive Aggressive, Decision Tree, Random Forest, SGD, and soft voting. Promising models receive randomized hyperparameter tuning.
 
-## Architecture
+Preprocessing and vectorization are inside each cross-validation pipeline. The experiment uses the full cleaned ISOT corpus, a group-split subset of native Indian fact-check records for training/development, and an independently sourced article collection for final testing. It measures an ISOT internal holdout, publisher and temporal checks, headline-only predictions, and a calibrated uncertainty policy. **The independent test is opened only after model and policy selection.** The measured results for the deployed model are in [results/metrics.json](results/metrics.json), the full study in [results/robustness_metrics.json](results/robustness_metrics.json), and the interpretation in [docs/robustness_audit.md](docs/robustness_audit.md).
 
-```text
-User → HTML/CSS/JavaScript → Fetch API → FastAPI/Pydantic
-                                      ↓
-                      Joblib pipeline: normalize → TF-IDF → classifier
-                                      ↓
-                              Pattern label + disclaimer
-```
+The staged **Linear SVM** candidate scored **67.4% accuracy / 0.672 macro F1** on the 184 reserved articles; the existing **Passive Aggressive** model scored **73.4% / 0.728** on those same articles. The candidate's uncertainty gate answered 130 of 184 at 71.5% accuracy. The existing model remains deployed. Neither result establishes reliable fact verification.
 
-## Dataset and evaluation
+## Root cause of the original 99.5% claim
 
-The source is the [University of Victoria ISOT Fake News Dataset](https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/). Its [description](https://onlineacademiccommunity.uvic.ca/isot/wp-content/uploads/sites/7295/2023/02/ISOT_Fake_News_Dataset_ReadMe.pdf) identifies `Fake.csv` and `True.csv`, their columns, and the 2016–2017 source collection. The research lab does not publish clear article redistribution terms on these pages, so original CSV files are excluded. Follow [data/README.md](data/README.md) to acquire them directly. No license is asserted for the dataset.
+The old Decision Tree learned source identity: `reuters` contributed about 97.1% of its feature importance. ISOT Real and Fake articles came from different publishers and years, so a random split overstated performance on new events. The class mapping was correct throughout: `0 = Fake`, `1 = Real`. The previous production Passive Aggressive model also achieved about 99.3% on an ISOT holdout but 50% on a small out-of-source set. See [the earlier audit](docs/reliability_audit.md) and [the second study](docs/robustness_audit.md). Correcting a particular example is not evidence that a classifier can fact-check arbitrary news.
 
-The previous 99.5% Decision Tree result was misleading for new topics: `reuters` carried about 97.1% of that tree's feature importance. The new experiment uses **all 38,812 cleaned ISOT articles** after exact and conservative near-duplicate removal. It compares seven classical classifiers and selects with a separate 16-claim external validation set. A different 14-claim external test set is opened only after selection. Preprocessing and unigram/bigram feature extraction are inside each training pipeline and cross-validation fold.
+## Data and reproducibility
 
-The selected **Passive Aggressive** pipeline uses NLTK preprocessing and TF-IDF. It reached **0.993 ISOT held-out macro F1**, but only **0.476 macro F1 and 50% accuracy** on the small external test. The previous model's external macro F1 was **0.333**. The website shows the external test result as its primary score. Full per-model comparisons, timings, reports and the evidence-linked cases are in [the reliability audit](docs/reliability_audit.md) and [machine-readable metrics](results/reliability_metrics.json). These results do not establish factual correctness.
+- Download `Fake.csv` and `True.csv` from the [University of Victoria ISOT page](https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/) and put them in `data/`, or set `ISOT_DATA_DIR`.
+- The study uses only native English Fact/Claim entries from the [BharatGather dataset](https://huggingface.co/datasets/l3cube-pune/BharatGather), excluding synthetic, transcript, and LLM-extracted records. Its original train/test split shares URLs; the loader creates its own URL-grouped split.
+- The reserved final collection is [Zenodo record 22068587](https://zenodo.org/records/22068587). It contains 184 original English articles in this study's two classes. Publisher/source differences remain a limitation.
+- The source URLs, filtering rules, license notes, and pinned file hashes are in [dataset provenance](docs/dataset_provenance.md). Raw article files are downloaded by the training script into a local cache and are excluded from this repository. ISOT's public page does not give clear redistribution terms, so its raw CSVs are also excluded.
 
-## Run locally
-
-Use Python 3.14 and run commands from the repository root:
+Use Python 3.14 from the repository root:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m src.reliability_train --data-dir data
+.venv\Scripts\python -m pip install -r notebooks/requirements.txt
+.venv\Scripts\python -m src.robust_train --isot-dir data --external-dir data
 .venv\Scripts\python -m pytest -q
 .venv\Scripts\python -m uvicorn backend.main:app --reload
 ```
 
-In another terminal, serve the frontend:
+The script saves a staged `backend/models/robustness_model.joblib` and `results/robustness_metrics.json`. The deployed pair is `backend/models/model.joblib` and `results/metrics.json`; it retains the earlier classifier and now reports its independent 184-article evaluation. To run the notebook, open `notebooks/fake_news_detection.ipynb` from the repository root with Jupyter after acquiring the data. The first run may download NLTK language resources.
 
-```powershell
-python -m http.server 5500 --directory frontend
-```
+Serve the static site in another terminal with `python -m http.server 5500 --directory frontend`, then open `http://localhost:5500`. Swagger is at `http://127.0.0.1:8000/docs`. The public [website](https://newslens-fake-news.netlify.app/) calls the [Render API](https://newslens-fake-news-api.onrender.com/).
 
-Open `http://localhost:5500`. Swagger documentation is at `http://127.0.0.1:8000/docs`. Obtain the CSVs first as described above. The training script writes a staged model to `backend/models/reliability_model.joblib` and detailed results to `results/reliability_metrics.json`; promote both model and metrics together only after reviewing the external test and API tests.
+## API and interface
 
-## Run the full Jupyter notebook
+`POST /predict` accepts JSON such as `{"text":"A news headline followed by an article of at least fifty characters and eight words."}`. The deployed model returns a Real/Fake pattern label and a disclaimer; its confidence field is null because it is uncalibrated. The staged estimator supports likely/uncertain responses when paired with the experimental metrics file. A calibrated score would **not** be the probability that a claim is factually true. The endpoint limits inputs to 20,000 characters. `/health`, `/metrics`, and `/model-info` expose service health and actual study results. The website reads `/metrics` rather than hardcoding performance figures.
 
-The executed [fake_news_detection.ipynb](notebooks/fake_news_detection.ipynb) walks through the raw data and old model audit, source cleanup, duplicate checks, external claims, feature experiments, seven classifiers, cross-validation, tuning, held-out evaluation and saved pipeline. Install its optional dependencies and open it from the repository root:
+## Limitations and submission
 
-```powershell
-.venv\Scripts\python -m pip install -r notebooks/requirements.txt
-.venv\Scripts\python -m jupyter notebook notebooks/fake_news_detection.ipynb
-```
+ISOT publisher, style, topic, and 2016–2017 time biases remain after explicit source cleanup. A final article set from different outlets can itself confound publisher with label. Indian fact-check claim summaries and full articles have different lengths and writing styles; the experimental model learned terms such as `false` and `misleading` as Real-class cues. The model has no access to current evidence and cannot check a date, number, image, video, or quote. The experimental uncertainty gate did not improve accuracy on the reserved articles. Read [the report](reports/project_report.md), [submission status](docs/submission_status.md), and [viva guide](docs/viva_guide.md) before submission; student, institution, mentor, and cohort details still require verification.
 
-Place `Fake.csv` and `True.csv` in `data/` first, or set `ISOT_DATA_DIR` to their folder. The notebook downloads NLTK language resources on first run. Label `0` means Fake and `1` means Real. The old notebook artifact remains under `notebooks/artifacts/` for historical comparison; the current production artifact is `backend/models/model.joblib`.
-
-## API
-
-`POST /predict` accepts JSON like `{"text":"A news headline and article of at least 50 characters and eight words..."}`. It returns `label`, `confidence` (currently `null` because the score is not calibrated), `model` and `disclaimer`. Inputs are limited to 20,000 characters. `/metrics` returns the genuine evaluation JSON. `/model-info` describes the model and data. `/health` reports model availability.
-
-## Deployment preparation
-
-The [public website](https://newslens-fake-news.netlify.app) is deployed on Netlify and calls the [Render API](https://newslens-fake-news-api.onrender.com). The API's `/health`, `/docs` and `/predict` routes, the Netlify page, browser prediction and CORS origin were checked. The current Netlify deployment was uploaded from the tested `frontend/` files; subsequent frontend changes need another Netlify deployment.
-
-## Project files
-
-`src/reliability_train.py` is the current experiment and `src/reliability_preprocessing.py` is the shared serving normalizer; `src/train.py` and `src/preprocessing.py` document the previous baseline. `notebooks/fake_news_detection.ipynb` is the executable walkthrough. `backend/` contains the API and trusted model artifact. `frontend/` is the static site. `results/` contains actual evaluations. `reports/` contains an earlier [PDF report draft](reports/project_report.pdf) and its editable Markdown source; update that draft with the reliability results before internship submission.
-
-## Limitations
-
-The ISOT Real class comes primarily from Reuters while Fake articles come from other outlets. Removing explicit source tokens leaves style and topic proxies: the new model still scores near chance on the small independent test. The external cases are hand-paraphrased and several require checking video or image provenance, which text cannot do. The app does not retrieve evidence or verify claims. Predictions should never be used as authoritative factual judgments.
-
-## References
-
-- H. Ahmed, I. Traore and S. Saad, “[Detecting opinion spams and fake news using text classification](https://doi.org/10.1002/spy2.9),” *Security and Privacy*, 2018.
-- [scikit-learn TF-IDF documentation](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html).
-
-## Repository and submission details
-
-GitHub repository: [areeb239/Fake-News-Classifier](https://github.com/areeb239/Fake-News-Classifier). Author, institution, mentor and cohort deadline must be supplied and verified before final submission. See [docs/submission_status.md](docs/submission_status.md).
+Repository: [areeb239/Fake-News-Classifier](https://github.com/areeb239/Fake-News-Classifier).

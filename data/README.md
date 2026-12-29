@@ -6,3 +6,7 @@ The [dataset description](https://onlineacademiccommunity.uvic.ca/isot/wp-conten
 
 `external_claims.jsonl` contains 32 short, original paraphrases of source-linked claims across Indian and global topics. Each row records a headline, short article, label, topic, year, verifier, evidence URL and split. Matched Real/Fake pairs stay in the same split: 16 validation examples, 14 reserved test examples and two WHO historical diagnostics. The collection is deliberately small and includes visual-provenance cases that text alone cannot settle. It is an audit set, not a comprehensive factuality benchmark. Evidence URLs and exact wording should be reviewed again before academic submission.
 
+# Second reliability experiment
+
+The new workflow downloads two hash-pinned research collections into a local cache using `src/robust_data.py`: [BharatGather](https://huggingface.co/datasets/l3cube-pune/BharatGather) for native Indian Fact/Claim examples and [Zenodo 22068587](https://zenodo.org/records/22068587) for a reserved 184-article final test. Both records state CC BY 4.0. Raw third-party news text is not committed. Synthetic and LLM-extracted BharatGather records are excluded. The 32 entries in `external_claims.jsonl` were inspected in the earlier study and are development diagnostics now. The hand-written, source-linked pairs in `development_challenges.jsonl` are diagnostics only and never used for training or final model selection. See `docs/dataset_provenance.md` for label and license limitations.
+

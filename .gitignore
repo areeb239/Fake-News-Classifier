@@ -4,6 +4,8 @@ __pycache__/
 .env
 data/*.csv
 data/*.zip
+data/BharatGather_*.json
+data/zenodo_*.zip
 data/nltk_data/
 .netlify/
 *.log

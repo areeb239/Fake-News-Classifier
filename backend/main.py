@@ -14,6 +14,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
+from src.robust_inference import classify
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "backend" / "models" / "model.joblib"
 METRICS_PATH = ROOT / "results" / "metrics.json"
@@ -54,7 +56,8 @@ class PredictionRequest(BaseModel):
 
 class PredictionResponse(BaseModel):
     label: str
-    confidence: float | None = None
+    confidence: float | None = Field(default=None, description="Calibrated model score, not a probability that the claim is factually true")
+    reason: str | None = None
     model: str
     disclaimer: str
 
@@ -84,6 +87,7 @@ def model_info():
         raise HTTPException(status_code=503, detail="Model information unavailable")
     keys = ("dataset", "dataset_source", "selected_model", "train_size", "test_size",
             "isot_test_size", "external_validation_size", "external_test_size",
+            "fit_rows", "calibration_rows", "indian_dev_size", "prior_dev_size",
             "preprocessing", "features", "labels", "warning")
     return {key: metadata[key] for key in keys if key in metadata}
 
@@ -102,6 +106,12 @@ def predict(payload: PredictionRequest, request: Request):
             raise HTTPException(status_code=429, detail="Too many requests. Please try again in a minute.")
         recent.append(now)
     try:
+        if "abstention" in metadata:
+            decision = classify(model, metadata, payload.text)
+            return PredictionResponse(label=decision["label"],
+                                      confidence=None if decision["reason"] else decision["confidence"],
+                                      reason=decision["reason"], model=metadata["selected_model"],
+                                      disclaimer=metadata["warning"])
         predicted = int(model.predict([payload.text])[0])
         return PredictionResponse(label=metadata["labels"][str(predicted)], model=metadata["selected_model"], disclaimer=metadata["warning"])
     except Exception as exc:

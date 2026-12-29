@@ -22,9 +22,9 @@ button.addEventListener('click', async () => {
     const response = await fetch(`${API}/predict`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:article}), signal:controller.signal});
     const data = await response.json();
     if (!response.ok) throw new Error(response.status === 503 ? 'Model temporarily unavailable. Please retry shortly.' : response.status === 429 ? data.detail : 'Could not analyze this text. Please check your input and try again.');
-    result.className = `result ${data.label.toLowerCase()}`;
-    document.getElementById('resultLabel').textContent = `${data.label} pattern`;
-    document.getElementById('resultNote').textContent = data.disclaimer;
+    result.className = `result ${data.label.toLowerCase().replace('likely ', '')}`;
+    document.getElementById('resultLabel').textContent = data.label.startsWith('Likely ') || data.label === 'Uncertain' ? data.label : `${data.label} pattern`;
+    document.getElementById('resultNote').textContent = data.reason ? `${data.reason} ${data.disclaimer}` : data.disclaimer;
     document.getElementById('resultModel').textContent = `Model: ${data.model}`;
     result.hidden = false; setStatus('Analysis complete.');
   } catch (error) { setStatus(error.name === 'AbortError' ? 'The request timed out. The server may be waking up; please try again.' : error.message === 'Failed to fetch' ? 'Cannot reach the API. Check your connection and try again.' : error.message, true); }
@@ -41,7 +41,19 @@ async function loadMetrics() {
     const selected = external ? data.external_test : data.selected_metrics;
     const metricKeys = external ? {accuracy:'accuracy',precision:'precision_macro',recall:'recall_macro',f1:'f1_macro'} : {accuracy:'test_accuracy',precision:'test_precision_macro',recall:'test_recall_macro',f1:'test_f1_macro'};
     for (const [id, key] of Object.entries(metricKeys)) document.getElementById(id).textContent = percent(selected[key]);
-    if (external) {
+    if (data.independent_evaluation) {
+      document.getElementById('performanceIntro').textContent = 'Independent full-article test results for the deployed model are shown below. These scores do not verify facts.';
+      document.getElementById('comparisonTitle').textContent = 'Earlier model comparison · claim development';
+      const internal = data.internal_test;
+      document.getElementById('internalSummary').textContent = `${data.isot_test_size.toLocaleString()} held-out ISOT articles: ${percent(internal.accuracy)} accuracy · ${percent(internal.f1_macro)} macro F1. This source-matched score does not describe new publishers or events.`;
+      document.getElementById('internalPanel').hidden = false;
+    } else if (data.abstention) {
+      document.getElementById('performanceIntro').textContent = 'Independent full-article test results are shown below. Uncertain predictions are counted separately in the note; these scores do not verify facts.';
+      document.getElementById('comparisonTitle').textContent = 'Model comparison · development sets';
+      const internal = data.internal_test;
+      document.getElementById('internalSummary').textContent = `${data.isot_test_size.toLocaleString()} held-out ISOT articles: ${percent(internal.accuracy)} accuracy · ${percent(internal.f1_macro)} macro F1. This source-matched score does not describe new publishers or events.`;
+      document.getElementById('internalPanel').hidden = false;
+    } else if (external) {
       document.getElementById('performanceIntro').textContent = 'Scores below come from a small, source-linked external test of recent claims. They are not a guarantee for new articles.';
       document.getElementById('comparisonTitle').textContent = 'Model comparison · external validation';
     }
@@ -49,7 +61,7 @@ async function loadMetrics() {
     for (const item of data.comparison) {
       const row = document.createElement('div'); row.className = 'comparison-row';
       const name = document.createElement('span'); name.textContent = item.model;
-      const score = external ? item.validation.f1_macro : item.test_f1_macro;
+      const score = data.abstention ? item.development_score : external ? item.validation.f1_macro : item.test_f1_macro;
       const track = document.createElement('div'); track.className = 'track'; const fill = document.createElement('div'); fill.className = 'fill'; fill.style.width = percent(score); track.append(fill);
       const value = document.createElement('strong'); value.textContent = percent(score);
       row.append(name,track,value); comparison.append(row);
@@ -57,7 +69,11 @@ async function loadMetrics() {
     const matrix = document.getElementById('matrix'); matrix.className = 'matrix'; matrix.replaceChildren();
     const cells = external ? data.external_test.confusion_matrix : data.confusion_matrix;
     for (const cell of ['', 'Pred Fake', 'Pred Real', 'Actual Fake', ...cells[0], 'Actual Real', ...cells[1]]) { const span = document.createElement('span'); span.textContent = cell; if (typeof cell === 'string') span.className = 'axis'; matrix.append(span); }
-    document.getElementById('evaluationNote').textContent = external
+    document.getElementById('evaluationNote').textContent = data.independent_evaluation
+      ? `Deployed: ${data.selected_model}. Independent test: ${data.external_test_size} full articles. A newly studied ${data.independent_evaluation.experimental_model} candidate scored ${percent(data.independent_evaluation.experimental_accuracy)} and was not released because it performed worse here. Labels remain text-pattern guesses.`
+      : data.abstention
+      ? `Selected: ${data.selected_model}. Independent external test: ${data.external_test_size} original articles. With the validated uncertainty rule, ${data.external_selective.accepted} received a likely label and ${data.external_selective.uncertain} were uncertain. The model cannot check evidence or guarantee factual correctness.`
+      : external
       ? `Selected: ${data.selected_model}. External test: ${data.external_test_size} short claims from separate topics; comparison bars use the external validation set. The text model cannot verify facts or image provenance.`
       : `Selected: ${data.selected_model}. Evaluated on ${data.test_size.toLocaleString()} held-out articles. These scores reflect this dataset, not real-world fact-checking accuracy.`;
     state.hidden = true; document.getElementById('metricContent').hidden = false;

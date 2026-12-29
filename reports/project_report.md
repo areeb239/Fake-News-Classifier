@@ -1,63 +1,60 @@
-# NewsLens: Fake News Detection Using Machine Learning and NLP
+# NewsLens: Fake News Detection Using Traditional ML and NLP
 
-**IBM PBEL internship project report draft**  
-**Student:** To be supplied  
-**Institution, mentor, cohort and submission date:** To be supplied and verified
+**IBM PBEL internship report draft**
+**Student, institution, mentor, cohort, and date:** to be supplied and verified.
 
 ## Abstract
 
-NewsLens is a traditional machine learning and NLP application with a FastAPI backend and responsive website. An earlier Decision Tree achieved 99.5% accuracy on a random ISOT holdout, yet marked genuine Chandrayaan-3 and WHO news as Fake. An audit found that `reuters` accounted for about 97.1% of the tree's feature importance. We retrained after removing publisher cues and near duplicates, using the entire cleaned ISOT dataset. Four text representations and seven classical classifiers were compared. A source-linked external validation set selected the model, and a separate external test set measured transfer to newer Indian and global claims. The revised model corrected the two reported examples, but external test accuracy remained only 50%. NewsLens is a text-pattern classifier, not a fact checker.
+NewsLens compares nine classical classifiers on the full cleaned ISOT collection plus a group-split native Indian fact-check subset. The selected Linear SVM pipeline was chosen using development macro F1 and group-aware cross-validation before the independent article test was opened. On 184 reserved articles, the previous model scored 0.734 accuracy and 0.728 macro F1, while the new model scored 0.674 accuracy and 0.672 macro F1. The calibrated uncertainty rule answered 130 and abstained on 54 articles. This system recognizes text patterns; it does not verify facts.
 
-## Problem and objectives
+## Problem and root cause
 
-The question is whether a classifier trained on labeled news text transfers beyond its source collection. Objectives were to inspect leakage and label mapping, compare classical NLP pipelines, measure out-of-source performance, save the complete pipeline, and display actual results on a working website. No deep learning, transformer or external AI service is used.
+The original Decision Tree's reported 99.5% same-dataset accuracy failed on genuine Chandrayaan-3 and WHO examples. The training and inference label mapping was correct (0 = Fake, 1 = Real), and the saved vectorizer was reused correctly. The main problem was source and time confounding: the token `reuters` held about 97.1% of that tree's feature importance. A later Passive Aggressive model still scored about 99.3% on an ISOT holdout but only 50% on 14 earlier out-of-source claims. Those earlier inspected claims are development data in this study, not a fresh final test.
 
-## Data and provenance
+## Data, provenance, and cleaning
 
-The University of Victoria ISOT collection supplies `Fake.csv` (23,481 rows) and `True.csv` (21,417 rows), with `title`, `text`, `subject` and `date`. Label 0 means Fake and label 1 means Real. Reuters articles dominate the Real class; other publishers dominate Fake. Raw articles are excluded from the repository because the source pages do not state clear redistribution terms.
+The original ISOT CSVs contributed 38,812 cleaned articles after missing/short records, exact duplicates, and conservative near duplicates were handled. Titles and bodies were combined. Subject/date and explicit publisher signatures were excluded from predictive features. The Indian subset uses only native English Fact/Claim records from BoomLive, Factly, and NewsMeter in BharatGather. Synthetic, transcript, and LLM-extracted records were excluded; rows were grouped by fact-check URL to avoid the upstream split overlap. Source URLs, hashes, licensing notes and exact filters are in docs/dataset_provenance.md. Raw third-party article text is not republished.
 
-The reliability audit uses 32 original, hand-paraphrased, evidence-linked claims across Indian and global topics. Matched Real/Fake pairs stay together in one split: 16 validation examples, 14 final test examples and two historical WHO diagnostic examples. Sources include ISRO, WHO, PIB, AFP Fact Check and Associated Press. Several cases concern video or image provenance, which text alone cannot establish. This small challenge set is not representative of all current news.
-
-## Root cause
-
-The old model and API used the correct label mapping and the same serialized TF-IDF preprocessing at training and inference. The failure was not a label swap. `reuters` appeared in about 99.8% of cleaned Real articles and 1.2% of cleaned Fake articles, and had about 97.1% tree importance. Old external-test macro F1 was 0.333, with every example predicted Fake. The user's exact Chandrayaan-3 sentence and a WHO-sourced pandemic summary were also predicted Fake.
+The model fit used 27,384 records, and 4,658 separate ISOT records calibrated its scores. There were 7,763 ISOT internal test articles, 333 Indian development records, and 32 earlier inspected development claims. The independent final Zenodo article set contained 184 rows after overlap checks. The latter was not used to choose a representation, classifier, parameters, or uncertainty threshold.
 
 ## Methods
 
-The new loader fills missing text, combines title and body, drops short articles, removes 6,001 exact normalized duplicates and 65 conservative near duplicates. Near duplicates use a 64-bit SimHash of the first 160 normalized words, Hamming distance at most 3 and article-length difference at most 20%; paraphrases can remain. The resulting 38,812 articles comprise 17,883 Fake and 20,929 Real. Subject and date are audit fields only; subject categories were source-specific and would leak labels.
+Representations compared basic, prior NLTK, number-preserving lemmatization, and Porter stemming; Bag of Words, word/character TF-IDF, combined word/character features, n-grams, entity candidates, and text/number signals. The selected representation was basic with bow features and n-grams [1, 2]. Nine models were fitted. Stratified, group-aware cross-validation fitted text normalization and feature extraction inside each fold; promising linear models were tuned by RandomizedSearchCV. The selection rule was: Mean of Indian development and prior-claim development macro F1, then group-aware CV macro F1; Zenodo test sealed until selection.
 
-Publisher identifiers, Reuters tags and common web boilerplate are removed inside the saved pipeline. Basic normalization was compared with NLTK tokenization, negation-preserving stopword removal and lemmatization. Bag of Words and TF-IDF each used unigram and bigram features. Feature comparison used 4,000 training-only rows. The full cleaned data entered a stratified 80/20 ISOT split with random state 42: 31,049 training and 7,763 internal test articles. All seven baseline models were fitted on the full training split. Three-fold stratified cross-validation used an 8,000-row training-only subsample, with normalization and vocabulary fitting inside every fold. Two promising families received GridSearchCV tuning, followed by full-training refits.
+## Model comparison
 
-The selection rule was highest external-validation macro F1, then highest ISOT training-fold CV macro F1. The external test set was not opened until the model family and parameters were selected.
+| Model | Group CV macro F1 | Indian dev macro F1 | Prior claim dev macro F1 | ISOT test macro F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.950 | 0.894 | 0.716 | 0.987 |
+| Multinomial Naive Bayes | 0.901 | 0.445 | 0.423 | 0.955 |
+| Complement Naive Bayes | 0.901 | 0.452 | 0.423 | 0.955 |
+| Linear SVM | 0.926 | 0.897 | 0.716 | 0.977 |
+| Passive Aggressive | 0.938 | 0.870 | 0.648 | 0.978 |
+| Decision Tree | 0.905 | 0.822 | 0.590 | 0.955 |
+| Random Forest | 0.924 | 0.634 | 0.467 | 0.965 |
+| SGD Classifier | 0.946 | 0.757 | 0.654 | 0.986 |
+| Soft Voting | 0.942 | 0.796 | 0.619 | 0.984 |
+| Linear SVM (tuned) | 0.932 | 0.891 | 0.716 | 0.978 |
+| Logistic Regression (tuned) | 0.953 | 0.872 | 0.716 | 0.988 |
 
-## Measured model comparison
+The table shows training-fold CV, two development evaluations, and the internal ISOT test. Development scores were used for selection; ISOT accuracy alone was not.
 
-| Model | CV macro F1 | External validation macro F1 | ISOT test macro F1 |
-|---|---:|---:|---:|
-| Logistic Regression | 0.975 | 0.625 | 0.988 |
-| Multinomial Naive Bayes | 0.954 | 0.417 | 0.951 |
-| Complement Naive Bayes | 0.954 | 0.492 | 0.952 |
-| Linear SVM | 0.985 | 0.625 | 0.993 |
-| Passive Aggressive | 0.986 | 0.625 | 0.993 |
-| Decision Tree | 0.927 | 0.564 | 0.949 |
-| Random Forest | 0.963 | 0.333 | 0.942 |
+## Independent evaluation and calibration
 
-NLTK plus TF-IDF had the strongest external validation result in the feature study. Passive Aggressive (PA-I via scikit-learn's `SGDClassifier`) won the model tie-break. Tuning did not improve external validation F1 over its baseline. Its ISOT test accuracy and macro F1 were each about 0.993, but its separate external test accuracy was **0.500** and macro F1 was **0.476**, confusion matrix `[[5, 2], [5, 2]]` with rows as actual Fake and Real. Headline-only external test accuracy was 0.571 and macro F1 was 0.563. Training accuracy of 1.0 versus ISOT test accuracy near 0.993 hides the much larger external generalization failure.
+On the reserved articles, the old model scored accuracy 0.734, macro F1 0.728, confusion matrix [[81, 11], [38, 54]]; the selected model scored accuracy 0.674, precision 0.678, recall 0.674, macro F1 0.672, confusion matrix [[69, 23], [37, 55]]. Rows in each matrix are actual Fake and Real; columns are predicted Fake and Real. The selected model's ISOT holdout accuracy was 0.977 and macro F1 0.977. The headline-only external macro F1 was 0.371.
+The uncertainty policy was fixed on development data at a calibrated score threshold of 0.650, at least 12 words, and vocabulary coverage of at least 0.794. It answered 130 of 184 reserved articles (0.707 coverage), with 0.715 accuracy among answered articles when defined. This is selective accuracy, not full-set accuracy. A calibrated score is not a truth probability.
 
-The revised model returns Real for the exact Chandrayaan-3 sentence supplied by the user and the WHO-sourced diagnostic. These corrections do not establish reliable factual classification. Coefficients still highlight style and topic proxies such as `washington`, `via`, `video` and `getty` after explicit Reuters tokens are removed. Per-model accuracy, precision, recall, F1, matrices, reports, training time and prediction time are in `results/reliability_metrics.json` and the executed notebook.
+## Diagnostics and deployment
 
-## System and verification
+A BoomLive held-out-publisher diagnostic used 134 claim records and scored macro F1 0.888. The temporal and development challenge diagnostics are in results/robustness_metrics.json. Important features and training/prediction timings are also recorded there. The complete calibrated SVM is stored as a staged Joblib artifact. It was not promoted because its reserved-test score and selective accuracy were below the existing classifier. FastAPI continues serving the unchanged Passive Aggressive pipeline, while /metrics and the website report its new independent evaluation.
 
-The website sends article text to FastAPI `/predict`. Pydantic validates input length, and a trusted Joblib pipeline applies the same NLTK preprocessing, TF-IDF vectorization and Passive Aggressive classifier used in training. The label mapping is checked at API startup. `/metrics` supplies actual external-test performance to the site. Direct Python, API and browser prediction paths were compared for the same input. The responsive visual design is unchanged.
+## Limitations
 
-## Limitations and conclusion
-
-The independent test is small, cases are paraphrased, and some require evidence outside the text. ISOT labels are confounded with publisher, topic and 2016–2017 period. Explicit publisher removal cannot erase all stylistic clues. External performance remains near chance. A reliable factuality system would need a larger independently labeled and source-balanced corpus, event- and publisher-grouped evaluation, and access to evidence for each new claim. Neither a model label nor an uncalibrated score is a truth probability. NewsLens is an educational pattern-classification project, not a fact-checking service.
+ISOT publisher, topic, style, and 2016–2017 period differences remain. BharatGather corrected facts and false claims have different writing conventions and may retain verdict cues: top Real-class features in the SVM include 'false', 'misleading', and 'the viral'. The reserved final articles also have publisher imbalance by class, so their score does not measure universal factuality. Short headlines, dates, quantities, and recent events are especially difficult. Text alone cannot establish image or video provenance. The uncertainty rule did not improve external accuracy; accepted predictions can still be wrong. The exact user-entered Aditya-L1 and GST texts were unavailable; independently sourced analogues were used only as diagnostics.
 
 ## References
 
-1. Ahmed, H., Traore, I., and Saad, S. (2018). “Detecting opinion spams and fake news using text classification.” *Security and Privacy*. https://doi.org/10.1002/spy2.9
-2. University of Victoria ISOT Research Lab, “Fake News Detection Datasets.” https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/
-3. ISRO, “Chandrayaan-3.” https://www.isro.gov.in/Chandrayaan3.html
-4. WHO, “Director-General's opening remarks at the media briefing on COVID-19, 11 March 2020.” https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020
-5. Evidence URLs for every external claim are recorded in `data/external_claims.jsonl`.
+1. University of Victoria ISOT Fake News Detection Datasets: https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/
+2. BharatGather dataset card: https://huggingface.co/datasets/l3cube-pune/BharatGather
+3. Zenodo 22068587: https://zenodo.org/records/22068587
+4. Source-specific challenge links and pinned hashes: docs/dataset_provenance.md and data/development_challenges.jsonl

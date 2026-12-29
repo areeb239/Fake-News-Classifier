@@ -1,0 +1,1089 @@
+{
+  "dataset": "ISOT Fake News Dataset plus source-linked external claim checks",
+  "dataset_source": "University of Victoria ISOT Research Lab; external evidence URLs in data/external_claims.jsonl",
+  "labels": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "selected_model": "Passive Aggressive",
+  "selection_rule": "Highest external validation macro F1, then ISOT training-fold CV macro F1; external test sealed until selection",
+  "preprocessing": "nltk",
+  "features": "tfidf",
+  "audit": {
+    "raw_rows": 44898,
+    "raw_class_counts": {
+      "0": 23481,
+      "1": 21417
+    },
+    "missing_values": {
+      "title": 0,
+      "text": 0,
+      "subject": 0,
+      "date": 0,
+      "label": 0
+    },
+    "short_or_empty_removed": 9,
+    "exact_duplicates_removed": 6001,
+    "near_duplicate_pairs_or_merges": 65,
+    "near_duplicates_removed": 65,
+    "conflicting_exact_groups": 0,
+    "conflicting_near_rows_removed": 0,
+    "clean_rows": 38812,
+    "clean_class_counts": {
+      "0": 17883,
+      "1": 20929
+    },
+    "near_duplicate_method": "64-bit SimHash of first 160 normalized words; Hamming <=3 and word-count difference <=20%"
+  },
+  "train_size": 31049,
+  "isot_test_size": 7763,
+  "external_validation_size": 16,
+  "external_test_size": 14,
+  "feature_experiments": [
+    {
+      "preprocessing": "nltk",
+      "features": "tfidf",
+      "cv_f1_macro": 0.966997278022875,
+      "cv_f1_std": 0.004500662703342373,
+      "validation_f1_macro": 0.6190476190476191,
+      "validation_accuracy": 0.625,
+      "training_seconds": 10.096360300000015
+    },
+    {
+      "preprocessing": "basic",
+      "features": "bow",
+      "cv_f1_macro": 0.966993454445826,
+      "cv_f1_std": 0.004504942338993234,
+      "validation_f1_macro": 0.6,
+      "validation_accuracy": 0.625,
+      "training_seconds": 20.98424530000011
+    },
+    {
+      "preprocessing": "nltk",
+      "features": "bow",
+      "cv_f1_macro": 0.9614901790238286,
+      "cv_f1_std": 0.003506985746517699,
+      "validation_f1_macro": 0.5636363636363637,
+      "validation_accuracy": 0.625,
+      "training_seconds": 15.584002199999304
+    },
+    {
+      "preprocessing": "basic",
+      "features": "tfidf",
+      "cv_f1_macro": 0.9664943444392304,
+      "cv_f1_std": 0.005003596286986933,
+      "validation_f1_macro": 0.5465587044534412,
+      "validation_accuracy": 0.5625,
+      "training_seconds": 18.41279620000023
+    }
+  ],
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_f1_macro": 0.9746225021410483,
+      "cv_f1_std": 0.005520087246265701,
+      "validation": {
+        "accuracy": 0.625,
+        "precision_macro": 0.625,
+        "recall_macro": 0.625,
+        "f1_macro": 0.625,
+        "confusion_matrix": [
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.62      0.62      0.62         8\n        Real       0.62      0.62      0.62         8\n\n    accuracy                           0.62        16\n   macro avg       0.62      0.62      0.62        16\nweighted avg       0.62      0.62      0.62        16\n",
+        "prediction_seconds": 0.0027917999996134313,
+        "prediction_ms_per_article": 0.17448749997583946
+      },
+      "training_seconds": 83.92056310000044,
+      "train_accuracy": 0.9924635253953429,
+      "isot_test": {
+        "accuracy": 0.9877624629653484,
+        "precision_macro": 0.9879717708100012,
+        "recall_macro": 0.9874121454143576,
+        "f1_macro": 0.9876797689823664,
+        "confusion_matrix": [
+          [
+            3516,
+            61
+          ],
+          [
+            34,
+            4152
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.98      0.99      3577\n        Real       0.99      0.99      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 13.993419600001289,
+        "prediction_ms_per_article": 1.802578848383523
+      },
+      "isot_train_test_accuracy_gap": 0.0047010624299944626
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "cv_f1_macro": 0.9541237885572866,
+      "cv_f1_std": 0.0016910983353994296,
+      "validation": {
+        "accuracy": 0.4375,
+        "precision_macro": 0.42727272727272725,
+        "recall_macro": 0.4375,
+        "f1_macro": 0.41700404858299595,
+        "confusion_matrix": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.40      0.25      0.31         8\n        Real       0.45      0.62      0.53         8\n\n    accuracy                           0.44        16\n   macro avg       0.43      0.44      0.42        16\nweighted avg       0.43      0.44      0.42        16\n",
+        "prediction_seconds": 0.002420999999230844,
+        "prediction_ms_per_article": 0.15131249995192775
+      },
+      "training_seconds": 46.37353930000063,
+      "train_accuracy": 0.9590647041772682,
+      "isot_test": {
+        "accuracy": 0.9516939327579544,
+        "precision_macro": 0.9511333699601306,
+        "recall_macro": 0.9517710231570522,
+        "f1_macro": 0.9514302396091495,
+        "confusion_matrix": [
+          [
+            3408,
+            169
+          ],
+          [
+            206,
+            3980
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.94      0.95      0.95      3577\n        Real       0.96      0.95      0.96      4186\n\n    accuracy                           0.95      7763\n   macro avg       0.95      0.95      0.95      7763\nweighted avg       0.95      0.95      0.95      7763\n",
+        "prediction_seconds": 2.8027720999998564,
+        "prediction_ms_per_article": 0.3610423934045931
+      },
+      "isot_train_test_accuracy_gap": 0.007370771419313749
+    },
+    {
+      "model": "Complement Naive Bayes",
+      "cv_f1_macro": 0.9541237885572866,
+      "cv_f1_std": 0.0016910983353994296,
+      "validation": {
+        "accuracy": 0.5,
+        "precision_macro": 0.5,
+        "recall_macro": 0.5,
+        "f1_macro": 0.4920634920634921,
+        "confusion_matrix": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      0.38      0.43         8\n        Real       0.50      0.62      0.56         8\n\n    accuracy                           0.50        16\n   macro avg       0.50      0.50      0.49        16\nweighted avg       0.50      0.50      0.49        16\n",
+        "prediction_seconds": 0.002103200000419747,
+        "prediction_ms_per_article": 0.1314500000262342
+      },
+      "training_seconds": 48.20572710000124,
+      "train_accuracy": 0.958195110953654,
+      "isot_test": {
+        "accuracy": 0.9519515651165786,
+        "precision_macro": 0.951257952573742,
+        "recall_macro": 0.9522946210600427,
+        "f1_macro": 0.9517126965151433,
+        "confusion_matrix": [
+          [
+            3422,
+            155
+          ],
+          [
+            218,
+            3968
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.94      0.96      0.95      3577\n        Real       0.96      0.95      0.96      4186\n\n    accuracy                           0.95      7763\n   macro avg       0.95      0.95      0.95      7763\nweighted avg       0.95      0.95      0.95      7763\n",
+        "prediction_seconds": 2.775870399998894,
+        "prediction_ms_per_article": 0.35757701919346824
+      },
+      "isot_train_test_accuracy_gap": 0.006243545837075315
+    },
+    {
+      "model": "Linear SVM",
+      "cv_f1_macro": 0.9848731639200418,
+      "cv_f1_std": 0.004590295325501561,
+      "validation": {
+        "accuracy": 0.625,
+        "precision_macro": 0.625,
+        "recall_macro": 0.625,
+        "f1_macro": 0.625,
+        "confusion_matrix": [
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.62      0.62      0.62         8\n        Real       0.62      0.62      0.62         8\n\n    accuracy                           0.62        16\n   macro avg       0.62      0.62      0.62        16\nweighted avg       0.62      0.62      0.62        16\n",
+        "prediction_seconds": 0.0019371999987924937,
+        "prediction_ms_per_article": 0.12107499992453086
+      },
+      "training_seconds": 51.690115600000354,
+      "train_accuracy": 0.9999355856871397,
+      "isot_test": {
+        "accuracy": 0.9931727424964576,
+        "precision_macro": 0.9933303991139861,
+        "recall_macro": 0.9929372720362255,
+        "f1_macro": 0.9931277688737316,
+        "confusion_matrix": [
+          [
+            3541,
+            36
+          ],
+          [
+            17,
+            4169
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       1.00      0.99      0.99      3577\n        Real       0.99      1.00      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 3.0083376000002318,
+        "prediction_ms_per_article": 0.3875225557130274
+      },
+      "isot_train_test_accuracy_gap": 0.0067628431906821
+    },
+    {
+      "model": "Passive Aggressive",
+      "cv_f1_macro": 0.9859989489886889,
+      "cv_f1_std": 0.004137391846468189,
+      "validation": {
+        "accuracy": 0.625,
+        "precision_macro": 0.625,
+        "recall_macro": 0.625,
+        "f1_macro": 0.625,
+        "confusion_matrix": [
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.62      0.62      0.62         8\n        Real       0.62      0.62      0.62         8\n\n    accuracy                           0.62        16\n   macro avg       0.62      0.62      0.62        16\nweighted avg       0.62      0.62      0.62        16\n",
+        "prediction_seconds": 0.001980500001081964,
+        "prediction_ms_per_article": 0.12378125006762275
+      },
+      "training_seconds": 47.63708869999937,
+      "train_accuracy": 1.0,
+      "isot_test": {
+        "accuracy": 0.9929151101378333,
+        "precision_macro": 0.9930269135941404,
+        "recall_macro": 0.9927187166615398,
+        "f1_macro": 0.9928690358896105,
+        "confusion_matrix": [
+          [
+            3542,
+            35
+          ],
+          [
+            20,
+            4166
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.99      0.99      3577\n        Real       0.99      1.00      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 2.8331882000002224,
+        "prediction_ms_per_article": 0.3649604791962157
+      },
+      "isot_train_test_accuracy_gap": 0.00708488986216671
+    },
+    {
+      "model": "Decision Tree",
+      "cv_f1_macro": 0.9274945880871872,
+      "cv_f1_std": 0.005741012428627553,
+      "validation": {
+        "accuracy": 0.625,
+        "precision_macro": 0.7857142857142857,
+        "recall_macro": 0.625,
+        "f1_macro": 0.5636363636363637,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.57      1.00      0.73         8\n        Real       1.00      0.25      0.40         8\n\n    accuracy                           0.62        16\n   macro avg       0.79      0.62      0.56        16\nweighted avg       0.79      0.62      0.56        16\n",
+        "prediction_seconds": 0.002248999999210355,
+        "prediction_ms_per_article": 0.14056249995064718
+      },
+      "training_seconds": 71.3955756000014,
+      "train_accuracy": 0.9830912428741666,
+      "isot_test": {
+        "accuracy": 0.949117609171712,
+        "precision_macro": 0.9491024225568842,
+        "recall_macro": 0.9484669801397445,
+        "f1_macro": 0.9487672133957752,
+        "confusion_matrix": [
+          [
+            3363,
+            214
+          ],
+          [
+            181,
+            4005
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.95      0.94      0.94      3577\n        Real       0.95      0.96      0.95      4186\n\n    accuracy                           0.95      7763\n   macro avg       0.95      0.95      0.95      7763\nweighted avg       0.95      0.95      0.95      7763\n",
+        "prediction_seconds": 2.878836299998511,
+        "prediction_ms_per_article": 0.37084069303085293
+      },
+      "isot_train_test_accuracy_gap": 0.03397363370245465
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1_macro": 0.963490791031819,
+      "cv_f1_std": 0.002612763668940731,
+      "validation": {
+        "accuracy": 0.5,
+        "precision_macro": 0.25,
+        "recall_macro": 0.5,
+        "f1_macro": 0.3333333333333333,
+        "confusion_matrix": [
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.00      0.00      0.00         8\n        Real       0.50      1.00      0.67         8\n\n    accuracy                           0.50        16\n   macro avg       0.25      0.50      0.33        16\nweighted avg       0.25      0.50      0.33        16\n",
+        "prediction_seconds": 0.01983509999990929,
+        "prediction_ms_per_article": 1.2396937499943306
+      },
+      "training_seconds": 47.09135900000001,
+      "train_accuracy": 0.9585815968308158,
+      "isot_test": {
+        "accuracy": 0.9426768002061059,
+        "precision_macro": 0.9492776347103109,
+        "recall_macro": 0.9386104833650142,
+        "f1_macro": 0.9417599884064016,
+        "confusion_matrix": [
+          [
+            3172,
+            405
+          ],
+          [
+            40,
+            4146
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.89      0.93      3577\n        Real       0.91      0.99      0.95      4186\n\n    accuracy                           0.94      7763\n   macro avg       0.95      0.94      0.94      7763\nweighted avg       0.95      0.94      0.94      7763\n",
+        "prediction_seconds": 2.8788879000003362,
+        "prediction_ms_per_article": 0.3708473399459405
+      },
+      "isot_train_test_accuracy_gap": 0.015904796624709894
+    },
+    {
+      "model": "Passive Aggressive (tuned)",
+      "base_model": "Passive Aggressive",
+      "parameters": {
+        "classifier__eta0": 0.5
+      },
+      "cv_f1_macro": 0.9858739613785626,
+      "validation": {
+        "accuracy": 0.625,
+        "precision_macro": 0.625,
+        "recall_macro": 0.625,
+        "f1_macro": 0.625,
+        "confusion_matrix": [
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.62      0.62      0.62         8\n        Real       0.62      0.62      0.62         8\n\n    accuracy                           0.62        16\n   macro avg       0.62      0.62      0.62        16\nweighted avg       0.62      0.62      0.62        16\n",
+        "prediction_seconds": 0.0021577999996225117,
+        "prediction_ms_per_article": 0.13486249997640698
+      },
+      "training_seconds": 74.27364020000095,
+      "train_accuracy": 1.0,
+      "isot_test": {
+        "accuracy": 0.9930439263171454,
+        "precision_macro": 0.9931675265693006,
+        "recall_macro": 0.9928381624331595,
+        "f1_macro": 0.9929985437307669,
+        "confusion_matrix": [
+          [
+            3542,
+            35
+          ],
+          [
+            19,
+            4167
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.99      0.99      3577\n        Real       0.99      1.00      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 2.7685987999993813,
+        "prediction_ms_per_article": 0.356640319464045
+      },
+      "isot_train_test_accuracy_gap": 0.006956073682854558
+    },
+    {
+      "model": "Linear SVM (tuned)",
+      "base_model": "Linear SVM",
+      "parameters": {
+        "classifier__C": 2.0
+      },
+      "cv_f1_macro": 0.9854984617237026,
+      "validation": {
+        "accuracy": 0.625,
+        "precision_macro": 0.625,
+        "recall_macro": 0.625,
+        "f1_macro": 0.625,
+        "confusion_matrix": [
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.62      0.62      0.62         8\n        Real       0.62      0.62      0.62         8\n\n    accuracy                           0.62        16\n   macro avg       0.62      0.62      0.62        16\nweighted avg       0.62      0.62      0.62        16\n",
+        "prediction_seconds": 0.003112899999905494,
+        "prediction_ms_per_article": 0.19455624999409338
+      },
+      "training_seconds": 74.00523919999978,
+      "train_accuracy": 1.0,
+      "isot_test": {
+        "accuracy": 0.9930439263171454,
+        "precision_macro": 0.9932118674327783,
+        "recall_macro": 0.9927974900960521,
+        "f1_macro": 0.9929979571236494,
+        "confusion_matrix": [
+          [
+            3540,
+            37
+          ],
+          [
+            17,
+            4169
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       1.00      0.99      0.99      3577\n        Real       0.99      1.00      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 2.8065808999999717,
+        "prediction_ms_per_article": 0.361533028468372
+      },
+      "isot_train_test_accuracy_gap": 0.006956073682854558
+    }
+  ],
+  "external_before": {
+    "validation": {
+      "accuracy": 0.5,
+      "precision_macro": 0.25,
+      "recall_macro": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         8\n        Real       0.00      0.00      0.00         8\n\n    accuracy                           0.50        16\n   macro avg       0.25      0.50      0.33        16\nweighted avg       0.25      0.50      0.33        16\n",
+      "prediction_seconds": 0.0032721999996283557,
+      "prediction_ms_per_article": 0.20451249997677223
+    },
+    "test": {
+      "accuracy": 0.5,
+      "precision_macro": 0.25,
+      "recall_macro": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         7\n        Real       0.00      0.00      0.00         7\n\n    accuracy                           0.50        14\n   macro avg       0.25      0.50      0.33        14\nweighted avg       0.25      0.50      0.33        14\n",
+      "prediction_seconds": 0.00304130000040459,
+      "prediction_ms_per_article": 0.21723571431461355
+    },
+    "diagnostic": {
+      "accuracy": 0.5,
+      "precision_macro": 0.25,
+      "recall_macro": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         1\n        Real       0.00      0.00      0.00         1\n\n    accuracy                           0.50         2\n   macro avg       0.25      0.50      0.33         2\nweighted avg       0.25      0.50      0.33         2\n",
+      "prediction_seconds": 0.0012986000001546927,
+      "prediction_ms_per_article": 0.6493000000773463
+    }
+  },
+  "external_test": {
+    "accuracy": 0.5,
+    "precision_macro": 0.5,
+    "recall_macro": 0.5,
+    "f1_macro": 0.47593582887700536,
+    "confusion_matrix": [
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      0.71      0.59         7\n        Real       0.50      0.29      0.36         7\n\n    accuracy                           0.50        14\n   macro avg       0.50      0.50      0.48        14\nweighted avg       0.50      0.50      0.48        14\n",
+    "prediction_seconds": 0.004348799999206676,
+    "prediction_ms_per_article": 0.3106285713719054
+  },
+  "external_headline_test": {
+    "accuracy": 0.5714285714285714,
+    "precision_macro": 0.5777777777777777,
+    "recall_macro": 0.5714285714285714,
+    "f1_macro": 0.5625,
+    "confusion_matrix": [
+      [
+        5,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.56      0.71      0.62         7\n        Real       0.60      0.43      0.50         7\n\n    accuracy                           0.57        14\n   macro avg       0.58      0.57      0.56        14\nweighted avg       0.58      0.57      0.56        14\n",
+    "prediction_seconds": 0.0018631000002642395,
+    "prediction_ms_per_article": 0.13307857144744567
+  },
+  "diagnostic": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "confusion_matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       1.00      1.00      1.00         1\n        Real       1.00      1.00      1.00         1\n\n    accuracy                           1.00         2\n   macro avg       1.00      1.00      1.00         2\nweighted avg       1.00      1.00      1.00         2\n",
+    "prediction_seconds": 0.0014359999986481853,
+    "prediction_ms_per_article": 0.7179999993240926
+  },
+  "external_predictions": [
+    {
+      "id": "chandrayaan-real",
+      "split": "validation",
+      "topic": "chandrayaan",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "chandrayaan-fake",
+      "split": "validation",
+      "topic": "chandrayaan",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "pmvbry-portal-real",
+      "split": "validation",
+      "topic": "pmvbry-portal",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 0
+    },
+    {
+      "id": "pmvbry-portal-fake",
+      "split": "validation",
+      "topic": "pmvbry-portal",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "newspaper-survey-real",
+      "split": "validation",
+      "topic": "newspaper-survey",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "newspaper-survey-fake",
+      "split": "validation",
+      "topic": "newspaper-survey",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "train-drill-real",
+      "split": "validation",
+      "topic": "train-drill",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "train-drill-fake",
+      "split": "validation",
+      "topic": "train-drill",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "elephant-footage-real",
+      "split": "validation",
+      "topic": "elephant-footage",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "elephant-footage-fake",
+      "split": "validation",
+      "topic": "elephant-footage",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "banknotes-real",
+      "split": "validation",
+      "topic": "banknotes",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "banknotes-fake",
+      "split": "validation",
+      "topic": "banknotes",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "mrna-dna-real",
+      "split": "validation",
+      "topic": "mrna-dna",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "mrna-dna-fake",
+      "split": "validation",
+      "topic": "mrna-dna",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "starlink-vote-real",
+      "split": "validation",
+      "topic": "starlink-vote",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "starlink-vote-fake",
+      "split": "validation",
+      "topic": "starlink-vote",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 1
+    },
+    {
+      "id": "nonvoter-fine-real",
+      "split": "test",
+      "topic": "nonvoter-fine",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 1
+    },
+    {
+      "id": "nonvoter-fine-fake",
+      "split": "test",
+      "topic": "nonvoter-fine",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "candidate-votes-real",
+      "split": "test",
+      "topic": "candidate-votes",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "candidate-votes-fake",
+      "split": "test",
+      "topic": "candidate-votes",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "flood-location-real",
+      "split": "test",
+      "topic": "flood-location",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "flood-location-fake",
+      "split": "test",
+      "topic": "flood-location",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "nepal-protest-real",
+      "split": "test",
+      "topic": "nepal-protest",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "nepal-protest-fake",
+      "split": "test",
+      "topic": "nepal-protest",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "who-mandate-real",
+      "split": "test",
+      "topic": "who-mandate",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "who-mandate-fake",
+      "split": "test",
+      "topic": "who-mandate",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 1
+    },
+    {
+      "id": "disease-x-real",
+      "split": "test",
+      "topic": "disease-x",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 1
+    },
+    {
+      "id": "disease-x-fake",
+      "split": "test",
+      "topic": "disease-x",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 0
+    },
+    {
+      "id": "bengal-bangladesh-real",
+      "split": "test",
+      "topic": "bengal-bangladesh",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "bengal-bangladesh-fake",
+      "split": "test",
+      "topic": "bengal-bangladesh",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    },
+    {
+      "id": "who-pandemic-real",
+      "split": "diagnostic",
+      "topic": "who-pandemic",
+      "truth": 1,
+      "old_full": 0,
+      "new_full": 1,
+      "new_headline": 0
+    },
+    {
+      "id": "who-pandemic-fake",
+      "split": "diagnostic",
+      "topic": "who-pandemic",
+      "truth": 0,
+      "old_full": 0,
+      "new_full": 0,
+      "new_headline": 0
+    }
+  ],
+  "reported_examples": {
+    "user_chandrayaan_exact": {
+      "text": "India successfully landed its Chandrayaan-3 spacecraft near the Moon's south polar region on August 23, 2023, becoming the fourth country to achieve a soft landing on the Moon.",
+      "truth": 1,
+      "old_prediction": 0,
+      "new_prediction": 1
+    },
+    "who_sourced_paraphrase": {
+      "text": "WHO characterized the COVID-19 outbreak as a pandemic in March 2020. The World Health Organization said on 11 March 2020 that the global COVID-19 outbreak could be characterized as a pandemic. Its director-general made the assessment during a media briefing after the disease had spread across many countries.",
+      "truth": 1,
+      "old_prediction": 0,
+      "new_prediction": 1
+    }
+  },
+  "top_features": {
+    "real": [
+      [
+        "said",
+        9.104150302215293
+      ],
+      [
+        "washington",
+        6.115069790773065
+      ],
+      [
+        "president donald",
+        5.742473411268522
+      ],
+      [
+        "wednesday",
+        3.7545745703890567
+      ],
+      [
+        "washington president",
+        3.4702200568457373
+      ],
+      [
+        "tuesday",
+        3.2493658289270715
+      ],
+      [
+        "nov",
+        3.2265890957809757
+      ],
+      [
+        "factbox",
+        3.1404971666491224
+      ],
+      [
+        "representative",
+        2.9661950717799552
+      ],
+      [
+        "news conference",
+        2.960487985068733
+      ],
+      [
+        "london",
+        2.9564266109465356
+      ],
+      [
+        "president barack",
+        2.941839793890802
+      ],
+      [
+        "thursday",
+        2.9000347778612197
+      ],
+      [
+        "friday",
+        2.7999124031339537
+      ],
+      [
+        "monday",
+        2.7125893326355386
+      ],
+      [
+        "said statement",
+        2.6908286269907946
+      ],
+      [
+        "newspaper",
+        2.599110721671636
+      ],
+      [
+        "rival",
+        2.4741004899612835
+      ],
+      [
+        "nov election",
+        2.3859327386881968
+      ],
+      [
+        "democrat hillary",
+        2.3140401573900737
+      ]
+    ],
+    "fake": [
+      [
+        "via",
+        -12.585407765433155
+      ],
+      [
+        "video",
+        -8.40006678554936
+      ],
+      [
+        "gop",
+        -5.588237219811353
+      ],
+      [
+        "president trump",
+        -5.5527972372017596
+      ],
+      [
+        "breaking",
+        -5.0522147031904625
+      ],
+      [
+        "obama",
+        -4.7926842468908095
+      ],
+      [
+        "watch",
+        -4.477786374731042
+      ],
+      [
+        "getty",
+        -4.427046032555861
+      ],
+      [
+        "getty image",
+        -4.227339573481152
+      ],
+      [
+        "mr",
+        -4.2263718035488775
+      ],
+      [
+        "sen",
+        -4.143411217840299
+      ],
+      [
+        "hillary",
+        -3.9278818094671406
+      ],
+      [
+        "rep",
+        -3.7450593815232938
+      ],
+      [
+        "com",
+        -3.513720059161665
+      ],
+      [
+        "america",
+        -3.236121418771093
+      ],
+      [
+        "reportedly",
+        -3.1136432699989034
+      ],
+      [
+        "american",
+        -3.1016320604784626
+      ],
+      [
+        "wfb",
+        -3.069350924513208
+      ],
+      [
+        "entire story",
+        -3.0155239089434573
+      ],
+      [
+        "president obama",
+        -3.0124883096207564
+      ]
+    ]
+  },
+  "warning": "A text-style classifier cannot verify facts or the provenance of images and videos. External evaluation is small and may not represent future news."
+}

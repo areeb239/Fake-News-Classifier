@@ -1,0 +1,1799 @@
+{
+  "labels": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "selected_model": "Linear SVM",
+  "preprocessing": "basic",
+  "features": "bow",
+  "ngrams": [
+    1,
+    2
+  ],
+  "dataset": "Full cleaned ISOT plus group-split native Indian claims",
+  "dataset_source": "ISOT, BharatGather CC BY 4.0; Zenodo 22068587 CC BY 4.0 for final test",
+  "isot_audit": {
+    "raw_rows": 44898,
+    "raw_class_counts": {
+      "0": 23481,
+      "1": 21417
+    },
+    "missing_values": {
+      "title": 0,
+      "text": 0,
+      "subject": 0,
+      "date": 0,
+      "label": 0
+    },
+    "short_or_empty_removed": 9,
+    "exact_duplicates_removed": 6001,
+    "near_duplicate_pairs_or_merges": 65,
+    "near_duplicates_removed": 65,
+    "conflicting_exact_groups": 0,
+    "conflicting_near_rows_removed": 0,
+    "clean_rows": 38812,
+    "clean_class_counts": {
+      "0": 17883,
+      "1": 20929
+    },
+    "near_duplicate_method": "64-bit SimHash of first 160 normalized words; Hamming <=3 and word-count difference <=20%"
+  },
+  "bharat_audit": {
+    "rows": 1326,
+    "class_counts": {
+      "0": 676,
+      "1": 650
+    },
+    "publisher_counts": {
+      "newsmeter": 642,
+      "factly": 550,
+      "boomlive": 134
+    },
+    "unique_events": 690,
+    "conflicting_keys_removed": 0,
+    "near_duplicate_pairs_or_merges": 0,
+    "conflicting_near_rows_removed": 0,
+    "train_rows": 993,
+    "dev_rows": 333,
+    "train_class_counts": {
+      "0": 507,
+      "1": 486
+    },
+    "dev_class_counts": {
+      "0": 169,
+      "1": 164
+    },
+    "note": "Fact/Claim summaries are not whole articles; explicit verdict prefixes removed."
+  },
+  "final_audit": {
+    "rows": 184,
+    "class_counts": {
+      "0": 92,
+      "1": 92
+    },
+    "conflicting_keys_removed": 0,
+    "source": "Zenodo 22068587, CC BY 4.0",
+    "note": "Original full articles only; publisher text can still create style shortcuts.",
+    "overlap_with_training_or_calibration_removed": 0,
+    "rows_after_overlap_check": 184
+  },
+  "fit_rows": 27384,
+  "calibration_rows": 4658,
+  "isot_test_size": 7763,
+  "indian_dev_size": 333,
+  "prior_dev_size": 32,
+  "external_test_size": 184,
+  "representation_comparison": [
+    {
+      "preprocessing": "basic",
+      "features": "bow",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9387881310050687,
+      "indian_dev_f1": 0.8968852459016394,
+      "prior_dev_f1": 0.7757757757757757,
+      "development_score": 0.8363305108387076,
+      "seconds": 25.144291499993415
+    },
+    {
+      "preprocessing": "basic",
+      "features": "word",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9385972348407912,
+      "indian_dev_f1": 0.8640360030123488,
+      "prior_dev_f1": 0.7117117117117118,
+      "development_score": 0.7878738573620303,
+      "seconds": 24.32381880000321
+    },
+    {
+      "preprocessing": "nltk_original",
+      "features": "word",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9257844170474321,
+      "indian_dev_f1": 0.7572908689996217,
+      "prior_dev_f1": 0.6476476476476476,
+      "development_score": 0.7024692583236347,
+      "seconds": 20.032633300004818
+    },
+    {
+      "preprocessing": "lemma_preserve",
+      "features": "word",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9253861663217079,
+      "indian_dev_f1": 0.7740095377842994,
+      "prior_dev_f1": 0.6389743589743591,
+      "development_score": 0.7064919483793293,
+      "seconds": 20.38400580000598
+    },
+    {
+      "preprocessing": "stem_preserve",
+      "features": "word",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9227826631016494,
+      "indian_dev_f1": 0.7836653277091015,
+      "prior_dev_f1": 0.6761133603238867,
+      "development_score": 0.7298893440164941,
+      "seconds": 31.294530300001497
+    },
+    {
+      "preprocessing": "lemma_preserve",
+      "features": "word",
+      "ngrams": [
+        1,
+        3
+      ],
+      "cv_f1_macro": 0.9265872718403836,
+      "indian_dev_f1": 0.7768854460180078,
+      "prior_dev_f1": 0.6389743589743591,
+      "development_score": 0.7079299024961834,
+      "seconds": 26.04241610000463
+    },
+    {
+      "preprocessing": "basic",
+      "features": "char",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9401977387574603,
+      "indian_dev_f1": 0.8282091429916101,
+      "prior_dev_f1": 0.5588547189819725,
+      "development_score": 0.6935319309867913,
+      "seconds": 61.399304399994435
+    },
+    {
+      "preprocessing": "lemma_preserve",
+      "features": "word_char",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9477976983985472,
+      "indian_dev_f1": 0.8583478898351873,
+      "prior_dev_f1": 0.6389743589743591,
+      "development_score": 0.7486611244047732,
+      "seconds": 71.69146689999616
+    },
+    {
+      "preprocessing": "lemma_preserve",
+      "features": "word_char_signals",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.94799787759686,
+      "indian_dev_f1": 0.8552803129074316,
+      "prior_dev_f1": 0.6389743589743591,
+      "development_score": 0.7471273359408953,
+      "seconds": 80.56600590000016
+    },
+    {
+      "preprocessing": "lemma_preserve",
+      "features": "word_char_entities",
+      "ngrams": [
+        1,
+        2
+      ],
+      "cv_f1_macro": 0.9561987176539317,
+      "indian_dev_f1": 0.8707963004737198,
+      "prior_dev_f1": 0.75,
+      "development_score": 0.8103981502368599,
+      "seconds": 77.6356087000022
+    }
+  ],
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "features": "bow",
+      "cv_f1_macro": 0.9495181823384843,
+      "cv_f1_std": 0.000546627228487733,
+      "indian_dev": {
+        "accuracy": 0.8948948948948949,
+        "precision_macro": 0.9063198272009534,
+        "recall_macro": 0.8936534853514215,
+        "f1_macro": 0.8939152596368269,
+        "confusion_matrix": [
+          [
+            165,
+            4
+          ],
+          [
+            31,
+            133
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.84      0.98      0.90       169\n        Real       0.97      0.81      0.88       164\n\n    accuracy                           0.89       333\n   macro avg       0.91      0.89      0.89       333\nweighted avg       0.91      0.89      0.89       333\n",
+        "prediction_seconds": 0.02488469999661902,
+        "prediction_ms_per_article": 0.07472882881867574,
+        "brier_score": 0.08467282506896094
+      },
+      "prior_dev": {
+        "accuracy": 0.71875,
+        "precision_macro": 0.7267206477732794,
+        "recall_macro": 0.71875,
+        "f1_macro": 0.716256157635468,
+        "confusion_matrix": [
+          [
+            10,
+            6
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.77      0.62      0.69        16\n        Real       0.68      0.81      0.74        16\n\n    accuracy                           0.72        32\n   macro avg       0.73      0.72      0.72        32\nweighted avg       0.73      0.72      0.72        32\n",
+        "prediction_seconds": 0.004044699999212753,
+        "prediction_ms_per_article": 0.12639687497539853,
+        "brier_score": 0.21295558419605726
+      },
+      "development_score": 0.8050857086361475,
+      "training_seconds": 82.94220150000183,
+      "train_accuracy": 0.9995617879053462,
+      "internal_test": {
+        "accuracy": 0.9866031173515394,
+        "precision_macro": 0.9867700040045113,
+        "recall_macro": 0.9862761249641195,
+        "f1_macro": 0.9865134469295804,
+        "confusion_matrix": [
+          [
+            3513,
+            64
+          ],
+          [
+            40,
+            4146
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.98      0.99      3577\n        Real       0.98      0.99      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 10.234017399998265,
+        "prediction_ms_per_article": 1.318307020481549,
+        "brier_score": 0.011189511740739731
+      },
+      "train_test_accuracy_gap": 0.01295867055380684
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "features": "bow",
+      "cv_f1_macro": 0.9014664593695071,
+      "cv_f1_std": 0.004155733987499071,
+      "indian_dev": {
+        "accuracy": 0.47147147147147145,
+        "precision_macro": 0.4613660337552743,
+        "recall_macro": 0.46828546687833744,
+        "f1_macro": 0.44478969306555516,
+        "confusion_matrix": [
+          [
+            115,
+            54
+          ],
+          [
+            122,
+            42
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.49      0.68      0.57       169\n        Real       0.44      0.26      0.32       164\n\n    accuracy                           0.47       333\n   macro avg       0.46      0.47      0.44       333\nweighted avg       0.46      0.47      0.45       333\n",
+        "prediction_seconds": 0.024005200000829063,
+        "prediction_ms_per_article": 0.07208768769017737,
+        "brier_score": 0.4615621503474646
+      },
+      "prior_dev": {
+        "accuracy": 0.46875,
+        "precision_macro": 0.4542857142857143,
+        "recall_macro": 0.46875,
+        "f1_macro": 0.4231177094379639,
+        "confusion_matrix": [
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.43      0.19      0.26        16\n        Real       0.48      0.75      0.59        16\n\n    accuracy                           0.47        32\n   macro avg       0.45      0.47      0.42        32\nweighted avg       0.45      0.47      0.42        32\n",
+        "prediction_seconds": 0.0039670000041951425,
+        "prediction_ms_per_article": 0.1239687501310982,
+        "brier_score": 0.45491722498930875
+      },
+      "development_score": 0.4339537012517595,
+      "training_seconds": 70.9970364999972,
+      "train_accuracy": 0.9440184049079755,
+      "internal_test": {
+        "accuracy": 0.9551719695993817,
+        "precision_macro": 0.9551925691558978,
+        "recall_macro": 0.9545689994511573,
+        "f1_macro": 0.954864234025038,
+        "confusion_matrix": [
+          [
+            3387,
+            190
+          ],
+          [
+            158,
+            4028
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.96      0.95      0.95      3577\n        Real       0.95      0.96      0.96      4186\n\n    accuracy                           0.96      7763\n   macro avg       0.96      0.95      0.95      7763\nweighted avg       0.96      0.96      0.96      7763\n",
+        "prediction_seconds": 10.640312299998186,
+        "prediction_ms_per_article": 1.3706443771735393,
+        "brier_score": 0.04374311231485916
+      },
+      "train_test_accuracy_gap": -0.01115356469140616
+    },
+    {
+      "model": "Complement Naive Bayes",
+      "features": "bow",
+      "cv_f1_macro": 0.9014664593695071,
+      "cv_f1_std": 0.004155733987499071,
+      "indian_dev": {
+        "accuracy": 0.4804804804804805,
+        "precision_macro": 0.47163978494623654,
+        "recall_macro": 0.47716120652330785,
+        "f1_macro": 0.45193268197083136,
+        "confusion_matrix": [
+          [
+            118,
+            51
+          ],
+          [
+            122,
+            42
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.49      0.70      0.58       169\n        Real       0.45      0.26      0.33       164\n\n    accuracy                           0.48       333\n   macro avg       0.47      0.48      0.45       333\nweighted avg       0.47      0.48      0.45       333\n",
+        "prediction_seconds": 0.04560160000255564,
+        "prediction_ms_per_article": 0.13694174174941634,
+        "brier_score": 0.4610084106272029
+      },
+      "prior_dev": {
+        "accuracy": 0.46875,
+        "precision_macro": 0.4542857142857143,
+        "recall_macro": 0.46875,
+        "f1_macro": 0.4231177094379639,
+        "confusion_matrix": [
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.43      0.19      0.26        16\n        Real       0.48      0.75      0.59        16\n\n    accuracy                           0.47        32\n   macro avg       0.45      0.47      0.42        32\nweighted avg       0.45      0.47      0.42        32\n",
+        "prediction_seconds": 0.00534670000342885,
+        "prediction_ms_per_article": 0.16708437510715157,
+        "brier_score": 0.45563588357177287
+      },
+      "development_score": 0.43752519570439763,
+      "training_seconds": 68.63224150000315,
+      "train_accuracy": 0.9441644756061934,
+      "internal_test": {
+        "accuracy": 0.9553007857786938,
+        "precision_macro": 0.9553120804906844,
+        "recall_macro": 0.9547087813913304,
+        "f1_macro": 0.9549948977161626,
+        "confusion_matrix": [
+          [
+            3388,
+            189
+          ],
+          [
+            158,
+            4028
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.96      0.95      0.95      3577\n        Real       0.96      0.96      0.96      4186\n\n    accuracy                           0.96      7763\n   macro avg       0.96      0.95      0.95      7763\nweighted avg       0.96      0.96      0.96      7763\n",
+        "prediction_seconds": 9.889411000003747,
+        "prediction_ms_per_article": 1.2739161406677506,
+        "brier_score": 0.04374220339497042
+      },
+      "train_test_accuracy_gap": -0.011136310172500385
+    },
+    {
+      "model": "Linear SVM",
+      "features": "bow",
+      "cv_f1_macro": 0.926346258985154,
+      "cv_f1_std": 0.0035518539346301357,
+      "indian_dev": {
+        "accuracy": 0.8978978978978979,
+        "precision_macro": 0.9055748101172479,
+        "recall_macro": 0.8968826670515226,
+        "f1_macro": 0.8972222222222221,
+        "confusion_matrix": [
+          [
+            163,
+            6
+          ],
+          [
+            28,
+            136
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.85      0.96      0.91       169\n        Real       0.96      0.83      0.89       164\n\n    accuracy                           0.90       333\n   macro avg       0.91      0.90      0.90       333\nweighted avg       0.90      0.90      0.90       333\n",
+        "prediction_seconds": 0.02482560000498779,
+        "prediction_ms_per_article": 0.0745513513663297
+      },
+      "prior_dev": {
+        "accuracy": 0.71875,
+        "precision_macro": 0.7267206477732794,
+        "recall_macro": 0.71875,
+        "f1_macro": 0.716256157635468,
+        "confusion_matrix": [
+          [
+            10,
+            6
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.77      0.62      0.69        16\n        Real       0.68      0.81      0.74        16\n\n    accuracy                           0.72        32\n   macro avg       0.73      0.72      0.72        32\nweighted avg       0.73      0.72      0.72        32\n",
+        "prediction_seconds": 0.004017899998871144,
+        "prediction_ms_per_article": 0.12555937496472325
+      },
+      "development_score": 0.8067391899288451,
+      "training_seconds": 110.85230729999603,
+      "train_accuracy": 0.9999634823254455,
+      "internal_test": {
+        "accuracy": 0.976684271544506,
+        "precision_macro": 0.9766651190799798,
+        "recall_macro": 0.9764077069871335,
+        "f1_macro": 0.9765336220571791,
+        "confusion_matrix": [
+          [
+            3480,
+            97
+          ],
+          [
+            84,
+            4102
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.98      0.97      0.97      3577\n        Real       0.98      0.98      0.98      4186\n\n    accuracy                           0.98      7763\n   macro avg       0.98      0.98      0.98      7763\nweighted avg       0.98      0.98      0.98      7763\n",
+        "prediction_seconds": 9.71968100000231,
+        "prediction_ms_per_article": 1.252052170552919
+      },
+      "train_test_accuracy_gap": 0.02327921078093953
+    },
+    {
+      "model": "Passive Aggressive",
+      "features": "bow",
+      "cv_f1_macro": 0.9377921941613336,
+      "cv_f1_std": 0.005109722233618932,
+      "indian_dev": {
+        "accuracy": 0.8708708708708709,
+        "precision_macro": 0.874215786402101,
+        "recall_macro": 0.8701652475104633,
+        "f1_macro": 0.8704033885726181,
+        "confusion_matrix": [
+          [
+            155,
+            14
+          ],
+          [
+            29,
+            135
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.84      0.92      0.88       169\n        Real       0.91      0.82      0.86       164\n\n    accuracy                           0.87       333\n   macro avg       0.87      0.87      0.87       333\nweighted avg       0.87      0.87      0.87       333\n",
+        "prediction_seconds": 0.02509999999892898,
+        "prediction_ms_per_article": 0.07537537537215909
+      },
+      "prior_dev": {
+        "accuracy": 0.65625,
+        "precision_macro": 0.6731601731601732,
+        "recall_macro": 0.65625,
+        "f1_macro": 0.6476476476476476,
+        "confusion_matrix": [
+          [
+            8,
+            8
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.73      0.50      0.59        16\n        Real       0.62      0.81      0.70        16\n\n    accuracy                           0.66        32\n   macro avg       0.67      0.66      0.65        32\nweighted avg       0.67      0.66      0.65        32\n",
+        "prediction_seconds": 0.0040638999998918734,
+        "prediction_ms_per_article": 0.12699687499662105
+      },
+      "development_score": 0.7590255181101329,
+      "training_seconds": 68.87605260000419,
+      "train_accuracy": 0.9998904469763366,
+      "internal_test": {
+        "accuracy": 0.977714800979003,
+        "precision_macro": 0.9776431774713223,
+        "recall_macro": 0.9775056263399664,
+        "f1_macro": 0.9775735921118966,
+        "confusion_matrix": [
+          [
+            3487,
+            90
+          ],
+          [
+            83,
+            4103
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.98      0.97      0.98      3577\n        Real       0.98      0.98      0.98      4186\n\n    accuracy                           0.98      7763\n   macro avg       0.98      0.98      0.98      7763\nweighted avg       0.98      0.98      0.98      7763\n",
+        "prediction_seconds": 10.3593761000011,
+        "prediction_ms_per_article": 1.3344552492594486
+      },
+      "train_test_accuracy_gap": 0.02217564599733357
+    },
+    {
+      "model": "Decision Tree",
+      "features": "bow",
+      "cv_f1_macro": 0.9054604089050743,
+      "cv_f1_std": 0.00830729668048488,
+      "indian_dev": {
+        "accuracy": 0.8228228228228228,
+        "precision_macro": 0.8283032756716967,
+        "recall_macro": 0.8218357627363255,
+        "f1_macro": 0.821736092838413,
+        "confusion_matrix": [
+          [
+            150,
+            19
+          ],
+          [
+            40,
+            124
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.79      0.89      0.84       169\n        Real       0.87      0.76      0.81       164\n\n    accuracy                           0.82       333\n   macro avg       0.83      0.82      0.82       333\nweighted avg       0.83      0.82      0.82       333\n",
+        "prediction_seconds": 0.02511969999613939,
+        "prediction_ms_per_article": 0.0754345345229411,
+        "brier_score": 0.15615879688634526
+      },
+      "prior_dev": {
+        "accuracy": 0.59375,
+        "precision_macro": 0.597165991902834,
+        "recall_macro": 0.59375,
+        "f1_macro": 0.5901477832512315,
+        "confusion_matrix": [
+          [
+            11,
+            5
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.58      0.69      0.63        16\n        Real       0.62      0.50      0.55        16\n\n    accuracy                           0.59        32\n   macro avg       0.60      0.59      0.59        32\nweighted avg       0.60      0.59      0.59        32\n",
+        "prediction_seconds": 0.0039673000064794905,
+        "prediction_ms_per_article": 0.12397812520248408,
+        "brier_score": 0.3482565002216609
+      },
+      "development_score": 0.7059419380448222,
+      "training_seconds": 98.06858479999937,
+      "train_accuracy": 0.9794040315512709,
+      "internal_test": {
+        "accuracy": 0.9558160504959423,
+        "precision_macro": 0.9562412454958893,
+        "recall_macro": 0.954861185780951,
+        "f1_macro": 0.9554784488882466,
+        "confusion_matrix": [
+          [
+            3372,
+            205
+          ],
+          [
+            138,
+            4048
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.96      0.94      0.95      3577\n        Real       0.95      0.97      0.96      4186\n\n    accuracy                           0.96      7763\n   macro avg       0.96      0.95      0.96      7763\nweighted avg       0.96      0.96      0.96      7763\n",
+        "prediction_seconds": 11.67335599999933,
+        "prediction_ms_per_article": 1.5037171196701444,
+        "brier_score": 0.04337940314353602
+      },
+      "train_test_accuracy_gap": 0.023587981055328555
+    },
+    {
+      "model": "Random Forest",
+      "features": "bow",
+      "cv_f1_macro": 0.9241810375796268,
+      "cv_f1_std": 0.004458320853704226,
+      "indian_dev": {
+        "accuracy": 0.6336336336336337,
+        "precision_macro": 0.6340278780875344,
+        "recall_macro": 0.6339118198874296,
+        "f1_macro": 0.6336038961038961,
+        "confusion_matrix": [
+          [
+            104,
+            65
+          ],
+          [
+            57,
+            107
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.65      0.62      0.63       169\n        Real       0.62      0.65      0.64       164\n\n    accuracy                           0.63       333\n   macro avg       0.63      0.63      0.63       333\nweighted avg       0.63      0.63      0.63       333\n",
+        "prediction_seconds": 0.05566189999808557,
+        "prediction_ms_per_article": 0.16715285284710382,
+        "brier_score": 0.2422646037766321
+      },
+      "prior_dev": {
+        "accuracy": 0.5,
+        "precision_macro": 0.5,
+        "recall_macro": 0.5,
+        "f1_macro": 0.4666666666666667,
+        "confusion_matrix": [
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      0.25      0.33        16\n        Real       0.50      0.75      0.60        16\n\n    accuracy                           0.50        32\n   macro avg       0.50      0.50      0.47        32\nweighted avg       0.50      0.50      0.47        32\n",
+        "prediction_seconds": 0.03468280000379309,
+        "prediction_ms_per_article": 1.083837500118534,
+        "brier_score": 0.24756940670889138
+      },
+      "development_score": 0.5501352813852813,
+      "training_seconds": 68.06403439999849,
+      "train_accuracy": 0.9664402570844288,
+      "internal_test": {
+        "accuracy": 0.9657348963029756,
+        "precision_macro": 0.9682557401959819,
+        "recall_macro": 0.9636314506560402,
+        "f1_macro": 0.9653717297167783,
+        "confusion_matrix": [
+          [
+            3351,
+            226
+          ],
+          [
+            40,
+            4146
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.94      0.96      3577\n        Real       0.95      0.99      0.97      4186\n\n    accuracy                           0.97      7763\n   macro avg       0.97      0.96      0.97      7763\nweighted avg       0.97      0.97      0.97      7763\n",
+        "prediction_seconds": 9.893432000004395,
+        "prediction_ms_per_article": 1.274434110524848,
+        "brier_score": 0.0861660477587607
+      },
+      "train_test_accuracy_gap": 0.0007053607814532237
+    },
+    {
+      "model": "SGD Classifier",
+      "features": "bow",
+      "cv_f1_macro": 0.9456558344628316,
+      "cv_f1_std": 0.0014311416192732316,
+      "indian_dev": {
+        "accuracy": 0.7567567567567568,
+        "precision_macro": 0.7582572794437201,
+        "recall_macro": 0.7572882089767643,
+        "f1_macro": 0.7566162869388675,
+        "confusion_matrix": [
+          [
+            122,
+            47
+          ],
+          [
+            34,
+            130
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.78      0.72      0.75       169\n        Real       0.73      0.79      0.76       164\n\n    accuracy                           0.76       333\n   macro avg       0.76      0.76      0.76       333\nweighted avg       0.76      0.76      0.76       333\n",
+        "prediction_seconds": 0.026279700003215112,
+        "prediction_ms_per_article": 0.07891801802767301,
+        "brier_score": 0.23905641442784545
+      },
+      "prior_dev": {
+        "accuracy": 0.6875,
+        "precision_macro": 0.8076923076923077,
+        "recall_macro": 0.6875,
+        "f1_macro": 0.6536796536796536,
+        "confusion_matrix": [
+          [
+            6,
+            10
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       1.00      0.38      0.55        16\n        Real       0.62      1.00      0.76        16\n\n    accuracy                           0.69        32\n   macro avg       0.81      0.69      0.65        32\nweighted avg       0.81      0.69      0.65        32\n",
+        "prediction_seconds": 0.004174899993813597,
+        "prediction_ms_per_article": 0.1304656248066749,
+        "brier_score": 0.3073473468996592
+      },
+      "development_score": 0.7051479703092606,
+      "training_seconds": 78.64295519999723,
+      "train_accuracy": 0.9947779725387087,
+      "internal_test": {
+        "accuracy": 0.9863454849929151,
+        "precision_macro": 0.9864019085040696,
+        "recall_macro": 0.9861185780950947,
+        "f1_macro": 0.9862569735740707,
+        "confusion_matrix": [
+          [
+            3517,
+            60
+          ],
+          [
+            46,
+            4140
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.98      0.99      3577\n        Real       0.99      0.99      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 10.254246299999068,
+        "prediction_ms_per_article": 1.3209128300913393,
+        "brier_score": 0.013348570188576636
+      },
+      "train_test_accuracy_gap": 0.008432487545793621
+    },
+    {
+      "model": "Soft Voting",
+      "features": "bow",
+      "cv_f1_macro": 0.9420839719713284,
+      "cv_f1_std": 0.0024269909924609524,
+      "indian_dev": {
+        "accuracy": 0.7987987987987988,
+        "precision_macro": 0.812984496124031,
+        "recall_macro": 0.7971749170154423,
+        "f1_macro": 0.7958531965705606,
+        "confusion_matrix": [
+          [
+            153,
+            16
+          ],
+          [
+            51,
+            113
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.75      0.91      0.82       169\n        Real       0.88      0.69      0.77       164\n\n    accuracy                           0.80       333\n   macro avg       0.81      0.80      0.80       333\nweighted avg       0.81      0.80      0.80       333\n",
+        "prediction_seconds": 0.030036199997994117,
+        "prediction_ms_per_article": 0.09019879879277513,
+        "brier_score": 0.16424876608560313
+      },
+      "prior_dev": {
+        "accuracy": 0.625,
+        "precision_macro": 0.6333333333333333,
+        "recall_macro": 0.625,
+        "f1_macro": 0.6190476190476191,
+        "confusion_matrix": [
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.67      0.50      0.57        16\n        Real       0.60      0.75      0.67        16\n\n    accuracy                           0.62        32\n   macro avg       0.63      0.62      0.62        32\nweighted avg       0.63      0.62      0.62        32\n",
+        "prediction_seconds": 0.0073994999984279275,
+        "prediction_ms_per_article": 0.23123437495087273,
+        "brier_score": 0.24206645273659153
+      },
+      "development_score": 0.7074504078090899,
+      "training_seconds": 85.94872620000388,
+      "train_accuracy": 0.9957639497516798,
+      "internal_test": {
+        "accuracy": 0.9838979775859849,
+        "precision_macro": 0.9841712293042598,
+        "recall_macro": 0.9834423850632479,
+        "f1_macro": 0.983786396105039,
+        "confusion_matrix": [
+          [
+            3497,
+            80
+          ],
+          [
+            45,
+            4141
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.98      0.98      3577\n        Real       0.98      0.99      0.99      4186\n\n    accuracy                           0.98      7763\n   macro avg       0.98      0.98      0.98      7763\nweighted avg       0.98      0.98      0.98      7763\n",
+        "prediction_seconds": 9.988296200004697,
+        "prediction_ms_per_article": 1.286654154322388,
+        "brier_score": 0.015525316951027284
+      },
+      "train_test_accuracy_gap": 0.01186597216569496
+    },
+    {
+      "model": "Linear SVM (tuned)",
+      "features": "bow",
+      "cv_f1_macro": 0.931784191273235,
+      "cv_f1_std": null,
+      "indian_dev": {
+        "accuracy": 0.8918918918918919,
+        "precision_macro": 0.9058913972849321,
+        "recall_macro": 0.8905145042574687,
+        "f1_macro": 0.8906842719579807,
+        "confusion_matrix": [
+          [
+            166,
+            3
+          ],
+          [
+            33,
+            131
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.83      0.98      0.90       169\n        Real       0.98      0.80      0.88       164\n\n    accuracy                           0.89       333\n   macro avg       0.91      0.89      0.89       333\nweighted avg       0.90      0.89      0.89       333\n",
+        "prediction_seconds": 0.035139100000378676,
+        "prediction_ms_per_article": 0.10552282282395999
+      },
+      "prior_dev": {
+        "accuracy": 0.71875,
+        "precision_macro": 0.7267206477732794,
+        "recall_macro": 0.71875,
+        "f1_macro": 0.716256157635468,
+        "confusion_matrix": [
+          [
+            10,
+            6
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.77      0.62      0.69        16\n        Real       0.68      0.81      0.74        16\n\n    accuracy                           0.72        32\n   macro avg       0.73      0.72      0.72        32\nweighted avg       0.73      0.72      0.72        32\n",
+        "prediction_seconds": 0.007060099997033831,
+        "prediction_ms_per_article": 0.2206281249073072
+      },
+      "development_score": 0.8034702147967243,
+      "training_seconds": 202.6483911000032,
+      "train_accuracy": 0.9998539293017821,
+      "best_params": {
+        "vectorizer__min_df": 4,
+        "vectorizer__max_features": 20000,
+        "classifier__C": 0.3
+      },
+      "internal_test": {
+        "accuracy": 0.9786165142341878,
+        "precision_macro": 0.9786410731520714,
+        "recall_macro": 0.9783214105727507,
+        "f1_macro": 0.9784770048019873,
+        "confusion_matrix": [
+          [
+            3486,
+            91
+          ],
+          [
+            75,
+            4111
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.98      0.97      0.98      3577\n        Real       0.98      0.98      0.98      4186\n\n    accuracy                           0.98      7763\n   macro avg       0.98      0.98      0.98      7763\nweighted avg       0.98      0.98      0.98      7763\n",
+        "prediction_seconds": 9.612170100001094,
+        "prediction_ms_per_article": 1.2382030271803548
+      },
+      "train_test_accuracy_gap": 0.021237415067594245
+    },
+    {
+      "model": "Logistic Regression (tuned)",
+      "features": "bow",
+      "cv_f1_macro": 0.9529498966403137,
+      "cv_f1_std": null,
+      "indian_dev": {
+        "accuracy": 0.8738738738738738,
+        "precision_macro": 0.8890208050655812,
+        "recall_macro": 0.8724022225429355,
+        "f1_macro": 0.8722972972972973,
+        "confusion_matrix": [
+          [
+            164,
+            5
+          ],
+          [
+            37,
+            127
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.82      0.97      0.89       169\n        Real       0.96      0.77      0.86       164\n\n    accuracy                           0.87       333\n   macro avg       0.89      0.87      0.87       333\nweighted avg       0.89      0.87      0.87       333\n",
+        "prediction_seconds": 0.032962199999019504,
+        "prediction_ms_per_article": 0.09898558558264116,
+        "brier_score": 0.09585583660732926
+      },
+      "prior_dev": {
+        "accuracy": 0.71875,
+        "precision_macro": 0.7267206477732794,
+        "recall_macro": 0.71875,
+        "f1_macro": 0.716256157635468,
+        "confusion_matrix": [
+          [
+            10,
+            6
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.77      0.62      0.69        16\n        Real       0.68      0.81      0.74        16\n\n    accuracy                           0.72        32\n   macro avg       0.73      0.72      0.72        32\nweighted avg       0.73      0.72      0.72        32\n",
+        "prediction_seconds": 0.004404499995871447,
+        "prediction_ms_per_article": 0.13764062487098272,
+        "brier_score": 0.2031059876895964
+      },
+      "development_score": 0.7942767274663827,
+      "training_seconds": 190.6132460000008,
+      "train_accuracy": 0.9985392930178206,
+      "best_params": {
+        "vectorizer__min_df": 2,
+        "vectorizer__max_features": 20000,
+        "classifier__C": 0.3
+      },
+      "internal_test": {
+        "accuracy": 0.9878912791446606,
+        "precision_macro": 0.9880229536743566,
+        "recall_macro": 0.9876129358601919,
+        "f1_macro": 0.9878112586967229,
+        "confusion_matrix": [
+          [
+            3520,
+            57
+          ],
+          [
+            37,
+            4149
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.98      0.99      3577\n        Real       0.99      0.99      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+        "prediction_seconds": 9.535168399997929,
+        "prediction_ms_per_article": 1.2282839623854087,
+        "brier_score": 0.01017531959579737
+      },
+      "train_test_accuracy_gap": 0.010648013873160056
+    }
+  ],
+  "selection_rule": "Mean of Indian development and prior-claim development macro F1, then group-aware CV macro F1; Zenodo test sealed until selection",
+  "abstention": {
+    "threshold": 0.65,
+    "min_words": 12,
+    "min_vocabulary_coverage": 0.7940669371196755,
+    "development": {
+      "threshold": 0.65,
+      "accepted": 105,
+      "total": 365,
+      "coverage": 0.2876712328767123,
+      "accuracy_when_answered": 0.9047619047619048,
+      "macro_f1_when_answered": 0.9032792925571113,
+      "errors_when_answered": 10,
+      "uncertain": 260,
+      "raw_accuracy": 0.8821917808219178,
+      "raw_macro_f1": 0.8815909588152306,
+      "brier_score": 0.10280705237926042
+    },
+    "validated_target_met": true,
+    "threshold_study": [
+      {
+        "threshold": 0.5,
+        "accepted": 125,
+        "total": 365,
+        "coverage": 0.3424657534246575,
+        "accuracy_when_answered": 0.848,
+        "macro_f1_when_answered": 0.843141139951126,
+        "errors_when_answered": 19,
+        "uncertain": 240,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.525,
+        "accepted": 123,
+        "total": 365,
+        "coverage": 0.336986301369863,
+        "accuracy_when_answered": 0.8536585365853658,
+        "macro_f1_when_answered": 0.8492647058823529,
+        "errors_when_answered": 18,
+        "uncertain": 242,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.55,
+        "accepted": 116,
+        "total": 365,
+        "coverage": 0.3178082191780822,
+        "accuracy_when_answered": 0.8620689655172413,
+        "macro_f1_when_answered": 0.8593939393939394,
+        "errors_when_answered": 16,
+        "uncertain": 249,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.575,
+        "accepted": 113,
+        "total": 365,
+        "coverage": 0.3095890410958904,
+        "accuracy_when_answered": 0.8761061946902655,
+        "macro_f1_when_answered": 0.8738839285714286,
+        "errors_when_answered": 14,
+        "uncertain": 252,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.6,
+        "accepted": 109,
+        "total": 365,
+        "coverage": 0.29863013698630136,
+        "accuracy_when_answered": 0.8807339449541285,
+        "macro_f1_when_answered": 0.8787334189131365,
+        "errors_when_answered": 13,
+        "uncertain": 256,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.625,
+        "accepted": 108,
+        "total": 365,
+        "coverage": 0.2958904109589041,
+        "accuracy_when_answered": 0.8888888888888888,
+        "macro_f1_when_answered": 0.886989884897105,
+        "errors_when_answered": 12,
+        "uncertain": 257,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.65,
+        "accepted": 105,
+        "total": 365,
+        "coverage": 0.2876712328767123,
+        "accuracy_when_answered": 0.9047619047619048,
+        "macro_f1_when_answered": 0.9032792925571113,
+        "errors_when_answered": 10,
+        "uncertain": 260,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.675,
+        "accepted": 103,
+        "total": 365,
+        "coverage": 0.2821917808219178,
+        "accuracy_when_answered": 0.912621359223301,
+        "macro_f1_when_answered": 0.9109766637856526,
+        "errors_when_answered": 9,
+        "uncertain": 262,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.7,
+        "accepted": 97,
+        "total": 365,
+        "coverage": 0.26575342465753427,
+        "accuracy_when_answered": 0.9484536082474226,
+        "macro_f1_when_answered": 0.947011908663826,
+        "errors_when_answered": 5,
+        "uncertain": 268,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.725,
+        "accepted": 93,
+        "total": 365,
+        "coverage": 0.2547945205479452,
+        "accuracy_when_answered": 0.967741935483871,
+        "macro_f1_when_answered": 0.9667580126295723,
+        "errors_when_answered": 3,
+        "uncertain": 272,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.75,
+        "accepted": 87,
+        "total": 365,
+        "coverage": 0.23835616438356164,
+        "accuracy_when_answered": 0.9655172413793104,
+        "macro_f1_when_answered": 0.9639751552795031,
+        "errors_when_answered": 3,
+        "uncertain": 278,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.775,
+        "accepted": 80,
+        "total": 365,
+        "coverage": 0.2191780821917808,
+        "accuracy_when_answered": 0.9625,
+        "macro_f1_when_answered": 0.9591211037301992,
+        "errors_when_answered": 3,
+        "uncertain": 285,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.8,
+        "accepted": 72,
+        "total": 365,
+        "coverage": 0.19726027397260273,
+        "accuracy_when_answered": 0.9583333333333334,
+        "macro_f1_when_answered": 0.9526211888572056,
+        "errors_when_answered": 3,
+        "uncertain": 293,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.825,
+        "accepted": 64,
+        "total": 365,
+        "coverage": 0.17534246575342466,
+        "accuracy_when_answered": 0.953125,
+        "macro_f1_when_answered": 0.942975942975943,
+        "errors_when_answered": 3,
+        "uncertain": 301,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.85,
+        "accepted": 58,
+        "total": 365,
+        "coverage": 0.1589041095890411,
+        "accuracy_when_answered": 0.9482758620689655,
+        "macro_f1_when_answered": 0.9364731653888281,
+        "errors_when_answered": 3,
+        "uncertain": 307,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.875,
+        "accepted": 50,
+        "total": 365,
+        "coverage": 0.136986301369863,
+        "accuracy_when_answered": 0.98,
+        "macro_f1_when_answered": 0.971767363071711,
+        "errors_when_answered": 1,
+        "uncertain": 315,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.9,
+        "accepted": 46,
+        "total": 365,
+        "coverage": 0.12602739726027398,
+        "accuracy_when_answered": 1.0,
+        "macro_f1_when_answered": 1.0,
+        "errors_when_answered": 0,
+        "uncertain": 319,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.925,
+        "accepted": 34,
+        "total": 365,
+        "coverage": 0.09315068493150686,
+        "accuracy_when_answered": 1.0,
+        "macro_f1_when_answered": 1.0,
+        "errors_when_answered": 0,
+        "uncertain": 331,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.95,
+        "accepted": 27,
+        "total": 365,
+        "coverage": 0.07397260273972603,
+        "accuracy_when_answered": 1.0,
+        "macro_f1_when_answered": 1.0,
+        "errors_when_answered": 0,
+        "uncertain": 338,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      },
+      {
+        "threshold": 0.975,
+        "accepted": 20,
+        "total": 365,
+        "coverage": 0.0547945205479452,
+        "accuracy_when_answered": 1.0,
+        "macro_f1_when_answered": 1.0,
+        "errors_when_answered": 0,
+        "uncertain": 345,
+        "raw_accuracy": 0.8821917808219178,
+        "raw_macro_f1": 0.8815909588152306,
+        "brier_score": 0.10280705237926042
+      }
+    ]
+  },
+  "external_before": {
+    "accuracy": 0.7336956521739131,
+    "precision_macro": 0.7557207498383969,
+    "recall_macro": 0.7336956521739131,
+    "f1_macro": 0.7278353005101579,
+    "confusion_matrix": [
+      [
+        81,
+        11
+      ],
+      [
+        38,
+        54
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.68      0.88      0.77        92\n        Real       0.83      0.59      0.69        92\n\n    accuracy                           0.73       184\n   macro avg       0.76      0.73      0.73       184\nweighted avg       0.76      0.73      0.73       184\n",
+    "prediction_seconds": 0.25521329999901354,
+    "prediction_ms_per_article": 1.387028804342465
+  },
+  "external_test": {
+    "accuracy": 0.6739130434782609,
+    "precision_macro": 0.6780358006773102,
+    "recall_macro": 0.6739130434782609,
+    "f1_macro": 0.6720142602495545,
+    "confusion_matrix": [
+      [
+        69,
+        23
+      ],
+      [
+        37,
+        55
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.65      0.75      0.70        92\n        Real       0.71      0.60      0.65        92\n\n    accuracy                           0.67       184\n   macro avg       0.68      0.67      0.67       184\nweighted avg       0.68      0.67      0.67       184\n",
+    "prediction_seconds": 0.1339326000015717,
+    "prediction_ms_per_article": 0.7278945652259331,
+    "brier_score": 0.2452729013700596
+  },
+  "isot_only_ablation": {
+    "indian_dev": {
+      "accuracy": 0.5105105105105106,
+      "precision_macro": 0.7545180722891567,
+      "recall_macro": 0.5030487804878049,
+      "f1_macro": 0.3433859553620032,
+      "confusion_matrix": [
+        [
+          169,
+          0
+        ],
+        [
+          163,
+          1
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.51      1.00      0.67       169\n        Real       1.00      0.01      0.01       164\n\n    accuracy                           0.51       333\n   macro avg       0.75      0.50      0.34       333\nweighted avg       0.75      0.51      0.35       333\n",
+      "prediction_seconds": 0.031807500003196765,
+      "prediction_ms_per_article": 0.09551801802761792
+    },
+    "prior_dev": {
+      "accuracy": 0.59375,
+      "precision_macro": 0.6777777777777778,
+      "recall_macro": 0.59375,
+      "f1_macro": 0.539313399778516,
+      "confusion_matrix": [
+        [
+          15,
+          1
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.56      0.94      0.70        16\n        Real       0.80      0.25      0.38        16\n\n    accuracy                           0.59        32\n   macro avg       0.68      0.59      0.54        32\nweighted avg       0.68      0.59      0.54        32\n",
+      "prediction_seconds": 0.005237600002146792,
+      "prediction_ms_per_article": 0.16367500006708724
+    },
+    "development_score": 0.4413496775702596,
+    "external_test": {
+      "accuracy": 0.717391304347826,
+      "precision_macro": 0.7517788724685277,
+      "recall_macro": 0.7173913043478262,
+      "f1_macro": 0.7074006116207952,
+      "confusion_matrix": [
+        [
+          83,
+          9
+        ],
+        [
+          43,
+          49
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.66      0.90      0.76        92\n        Real       0.84      0.53      0.65        92\n\n    accuracy                           0.72       184\n   macro avg       0.75      0.72      0.71       184\nweighted avg       0.75      0.72      0.71       184\n",
+      "prediction_seconds": 0.1774005000042962,
+      "prediction_ms_per_article": 0.9641331521972619
+    }
+  },
+  "external_selective": {
+    "accepted": 130,
+    "total": 184,
+    "coverage": 0.7065217391304348,
+    "accuracy_when_answered": 0.7153846153846154,
+    "macro_f1_when_answered": 0.7077586730664074,
+    "errors_when_answered": 37,
+    "uncertain": 54,
+    "raw_accuracy": 0.6739130434782609,
+    "raw_macro_f1": 0.6720142602495545,
+    "brier_score": 0.2452729013700596
+  },
+  "internal_before": {
+    "accuracy": 0.9929151101378333,
+    "precision_macro": 0.9930269135941404,
+    "recall_macro": 0.9927187166615398,
+    "f1_macro": 0.9928690358896105,
+    "confusion_matrix": [
+      [
+        3542,
+        35
+      ],
+      [
+        20,
+        4166
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.99      0.99      3577\n        Real       0.99      1.00      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+    "prediction_seconds": 18.263240399995993,
+    "prediction_ms_per_article": 2.3526008501862674
+  },
+  "internal_test": {
+    "accuracy": 0.9769419039031302,
+    "precision_macro": 0.9768652703151377,
+    "recall_macro": 0.9767279432045874,
+    "f1_macro": 0.9767957976186677,
+    "confusion_matrix": [
+      [
+        3484,
+        93
+      ],
+      [
+        86,
+        4100
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.98      0.97      0.97      3577\n        Real       0.98      0.98      0.98      4186\n\n    accuracy                           0.98      7763\n   macro avg       0.98      0.98      0.98      7763\nweighted avg       0.98      0.98      0.98      7763\n",
+    "prediction_seconds": 10.073645199998282,
+    "prediction_ms_per_article": 1.2976484864096718,
+    "brier_score": 0.01984342644990977
+  },
+  "external_headline_test": {
+    "accuracy": 0.5054347826086957,
+    "precision_macro": 0.5371267150928167,
+    "recall_macro": 0.5054347826086957,
+    "f1_macro": 0.371259058991401,
+    "confusion_matrix": [
+      [
+        89,
+        3
+      ],
+      [
+        88,
+        4
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      0.97      0.66        92\n        Real       0.57      0.04      0.08        92\n\n    accuracy                           0.51       184\n   macro avg       0.54      0.51      0.37       184\nweighted avg       0.54      0.51      0.37       184\n",
+    "prediction_seconds": 0.016664000002492685,
+    "prediction_ms_per_article": 0.09056521740485154,
+    "brier_score": 0.280891347104358
+  },
+  "temporal_diagnostic": {
+    "train_year": 2016,
+    "test_year": 2017,
+    "train_rows": 14129,
+    "test_rows": 23006,
+    "train_class_counts": {
+      "0": 9437,
+      "1": 4692
+    },
+    "test_class_counts": {
+      "0": 6769,
+      "1": 16237
+    },
+    "training_seconds": 56.01718360000086,
+    "test": {
+      "accuracy": 0.9477527601495263,
+      "precision_macro": 0.926631896485798,
+      "recall_macro": 0.9562664962020642,
+      "f1_macro": 0.9393162628588057,
+      "confusion_matrix": [
+        [
+          6613,
+          156
+        ],
+        [
+          1046,
+          15191
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.86      0.98      0.92      6769\n        Real       0.99      0.94      0.96     16237\n\n    accuracy                           0.95     23006\n   macro avg       0.93      0.96      0.94     23006\nweighted avg       0.95      0.95      0.95     23006\n",
+      "prediction_seconds": 28.525020199995197,
+      "prediction_ms_per_article": 1.2398948187427279
+    }
+  },
+  "publisher_diagnostic": {
+    "held_out_publisher": "boomlive",
+    "train_rows": 27583,
+    "test_rows": 134,
+    "test": {
+      "accuracy": 0.8880597014925373,
+      "precision_macro": 0.893918918918919,
+      "recall_macro": 0.8899665551839465,
+      "f1_macro": 0.887903630583905,
+      "confusion_matrix": [
+        [
+          62,
+          3
+        ],
+        [
+          12,
+          57
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.84      0.95      0.89        65\n        Real       0.95      0.83      0.88        69\n\n    accuracy                           0.89       134\n   macro avg       0.89      0.89      0.89       134\nweighted avg       0.90      0.89      0.89       134\n",
+      "prediction_seconds": 0.014770599998882972,
+      "prediction_ms_per_article": 0.11022835820061919
+    }
+  },
+  "top_features": {
+    "real": [
+      [
+        "the video",
+        0.8913806596965305
+      ],
+      [
+        "video is",
+        0.7446409838900522
+      ],
+      [
+        "false",
+        0.72683339881858
+      ],
+      [
+        "2021",
+        0.6724630519817928
+      ],
+      [
+        "the viral",
+        0.6439295648370245
+      ],
+      [
+        "2024",
+        0.5990009415877771
+      ],
+      [
+        "actually",
+        0.5713155591399317
+      ],
+      [
+        "is from",
+        0.5629204529767741
+      ],
+      [
+        "2019",
+        0.5531284236598156
+      ],
+      [
+        "misleading",
+        0.5434033717760637
+      ],
+      [
+        "ai",
+        0.5249623324900885
+      ],
+      [
+        "2022",
+        0.5168090426379315
+      ],
+      [
+        "generated",
+        0.5116198911776448
+      ],
+      [
+        "unrelated",
+        0.5050606677437368
+      ],
+      [
+        "on wednesday",
+        0.5030475997041763
+      ],
+      [
+        "arrested for",
+        0.49601755853777224
+      ],
+      [
+        "this video",
+        0.4959734889787587
+      ],
+      [
+        "said on",
+        0.48425519331385547
+      ],
+      [
+        "confirmed",
+        0.4713022517051181
+      ],
+      [
+        "on thursday",
+        0.44876122612836955
+      ]
+    ],
+    "fake": [
+      [
+        "via",
+        -1.030502990236872
+      ],
+      [
+        "video shows",
+        -0.5154781948013452
+      ],
+      [
+        "video",
+        -0.43583301913252404
+      ],
+      [
+        "gop",
+        -0.4162850480745378
+      ],
+      [
+        "breaking",
+        -0.41092053811266804
+      ],
+      [
+        "president trump",
+        -0.406438105317826
+      ],
+      [
+        "hillary",
+        -0.379112220537677
+      ],
+      [
+        "mr",
+        -0.3791070164128446
+      ],
+      [
+        "watch",
+        -0.37821711226063404
+      ],
+      [
+        "recently",
+        -0.3512369434631644
+      ],
+      [
+        "the us",
+        -0.34261838749935025
+      ],
+      [
+        "hindus",
+        -0.34049625948581214
+      ],
+      [
+        "daily",
+        -0.33126034496361395
+      ],
+      [
+        "is being",
+        -0.3214707653134775
+      ],
+      [
+        "terrorist",
+        -0.3180723721059032
+      ],
+      [
+        "protestors",
+        -0.3173177251573323
+      ],
+      [
+        "2025",
+        -0.3091119985200676
+      ],
+      [
+        "muslims",
+        -0.30704101827293306
+      ],
+      [
+        "year old",
+        -0.3040425587819063
+      ],
+      [
+        "rahul gandhi",
+        -0.3020612182736836
+      ]
+    ]
+  },
+  "development_challenges": [
+    {
+      "id": "aditya-launch-real",
+      "pair": "aditya-launch",
+      "topic": "Indian science; date",
+      "truth": 1,
+      "old_prediction": 0,
+      "new_raw_prediction": 0,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "aditya-launch-fake",
+      "pair": "aditya-launch",
+      "topic": "Indian science; date",
+      "truth": 0,
+      "old_prediction": 0,
+      "new_raw_prediction": 0,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "aditya-location-real",
+      "pair": "aditya-location",
+      "topic": "Indian science; location",
+      "truth": 1,
+      "old_prediction": 0,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "aditya-location-fake",
+      "pair": "aditya-location",
+      "topic": "Indian science; location",
+      "truth": 0,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "gst-income-real",
+      "pair": "gst-income",
+      "topic": "Indian economics; negation",
+      "truth": 1,
+      "old_prediction": 1,
+      "new_raw_prediction": 0,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "gst-income-fake",
+      "pair": "gst-income",
+      "topic": "Indian economics; negation",
+      "truth": 0,
+      "old_prediction": 1,
+      "new_raw_prediction": 0,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "icc-final-real",
+      "pair": "icc-final",
+      "topic": "sports; number",
+      "truth": 1,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "icc-final-fake",
+      "pair": "icc-final",
+      "topic": "sports; number",
+      "truth": 0,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "europa-launch-real",
+      "pair": "europa-launch",
+      "topic": "space technology; date",
+      "truth": 1,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "europa-launch-fake",
+      "pair": "europa-launch",
+      "topic": "space technology; date",
+      "truth": 0,
+      "old_prediction": 1,
+      "new_raw_prediction": 0,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "europa-agency-real",
+      "pair": "europa-agency",
+      "topic": "space technology; organization",
+      "truth": 1,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "europa-agency-fake",
+      "pair": "europa-agency",
+      "topic": "space technology; organization",
+      "truth": 0,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Uncertain"
+    },
+    {
+      "id": "icc-headline-real",
+      "pair": "icc-headline",
+      "topic": "sports; headline-body consistency",
+      "truth": 1,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Likely Real"
+    },
+    {
+      "id": "icc-headline-fake",
+      "pair": "icc-headline",
+      "topic": "sports; headline-body consistency",
+      "truth": 0,
+      "old_prediction": 1,
+      "new_raw_prediction": 1,
+      "new_website_output": "Likely Real"
+    }
+  ],
+  "reported_examples": {
+    "chandrayaan": 0
+  },
+  "warning": "Statistical text classification cannot verify factual claims. Uncertain means the calibrated model lacks sufficient validated evidence for a likely label. Even likely labels can be wrong."
+}

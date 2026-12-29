@@ -2,15 +2,15 @@
 
 ## Short introduction
 
-“My project is an English news text classifier. I trained several models on the ISOT dataset using TF-IDF features, chose the final model through cross-validation, and connected it to a FastAPI backend and a JavaScript website. The model detects patterns associated with dataset labels; it does not verify facts.”
+“My project is an English news text classifier. I compared nine traditional models using the full cleaned ISOT data and a group-split Indian fact-check subset. I chose the final model with development data and grouped cross-validation, then evaluated it on a reserved external article set. FastAPI serves the saved pipeline to a JavaScript website. The model detects patterns associated with dataset labels; it does not verify facts.”
 
 ## Three-to-five-minute demonstration
 
 1. Open the home page and explain the objective and disclaimer.
-2. Paste a genuine, previously unseen article excerpt you are permitted to use. Click **Analyze news** and explain the returned pattern label.
-3. Open the performance section and describe held-out macro F1 and the confusion matrix.
+2. Paste a genuine article excerpt you are permitted to use. Click **Analyze news** and explain a Likely or Uncertain output without treating it as a fact check.
+3. Open the performance section and distinguish the independent article test from the ISOT internal test. Explain macro F1, coverage, and the confusion matrix.
 4. Show `/docs` on the backend and the `/predict` request schema.
-5. Show `src/train.py`, `results/metrics.json` and the dataset acquisition instructions.
+5. Show `src/robust_train.py`, `results/robustness_metrics.json`, the executed notebook, and the dataset provenance notes.
 6. End with dataset bias, source shortcuts and the difference between classification and fact-checking.
 
 ## Likely questions
@@ -20,6 +20,12 @@
 **Why TF-IDF?** It weights terms by their frequency in one article and rarity across articles, producing sparse features suited to many linear classifiers.
 
 **Why a pipeline?** Cleanup, feature fitting and classification stay together, so cross-validation and live prediction use the same operations.
+
+**Why group by fact-check URL?** The same corrected fact and false claim can share a source URL. Keeping each URL in one fold prevents related examples from leaking across training and validation.
+
+**What does Uncertain mean?** The calibrated model score, input length, or familiar-word coverage did not pass a threshold chosen on development data. The threshold does not guarantee that accepted labels are correct.
+
+**Why compare full articles and headlines?** A short headline has less context and may overemphasize a date or name; both are measured on the same reserved external set without using it for selection.
 
 **Why macro F1?** It averages F1 across both labels, giving each class equal weight.
 

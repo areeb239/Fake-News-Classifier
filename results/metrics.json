@@ -38,7 +38,7 @@
   "train_size": 31049,
   "isot_test_size": 7763,
   "external_validation_size": 16,
-  "external_test_size": 14,
+  "external_test_size": 184,
   "feature_experiments": [
     {
       "preprocessing": "nltk",
@@ -499,103 +499,6 @@
       "isot_train_test_accuracy_gap": 0.006956073682854558
     }
   ],
-  "external_before": {
-    "validation": {
-      "accuracy": 0.5,
-      "precision_macro": 0.25,
-      "recall_macro": 0.5,
-      "f1_macro": 0.3333333333333333,
-      "confusion_matrix": [
-        [
-          8,
-          0
-        ],
-        [
-          8,
-          0
-        ]
-      ],
-      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         8\n        Real       0.00      0.00      0.00         8\n\n    accuracy                           0.50        16\n   macro avg       0.25      0.50      0.33        16\nweighted avg       0.25      0.50      0.33        16\n",
-      "prediction_seconds": 0.0032721999996283557,
-      "prediction_ms_per_article": 0.20451249997677223
-    },
-    "test": {
-      "accuracy": 0.5,
-      "precision_macro": 0.25,
-      "recall_macro": 0.5,
-      "f1_macro": 0.3333333333333333,
-      "confusion_matrix": [
-        [
-          7,
-          0
-        ],
-        [
-          7,
-          0
-        ]
-      ],
-      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         7\n        Real       0.00      0.00      0.00         7\n\n    accuracy                           0.50        14\n   macro avg       0.25      0.50      0.33        14\nweighted avg       0.25      0.50      0.33        14\n",
-      "prediction_seconds": 0.00304130000040459,
-      "prediction_ms_per_article": 0.21723571431461355
-    },
-    "diagnostic": {
-      "accuracy": 0.5,
-      "precision_macro": 0.25,
-      "recall_macro": 0.5,
-      "f1_macro": 0.3333333333333333,
-      "confusion_matrix": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         1\n        Real       0.00      0.00      0.00         1\n\n    accuracy                           0.50         2\n   macro avg       0.25      0.50      0.33         2\nweighted avg       0.25      0.50      0.33         2\n",
-      "prediction_seconds": 0.0012986000001546927,
-      "prediction_ms_per_article": 0.6493000000773463
-    }
-  },
-  "external_test": {
-    "accuracy": 0.5,
-    "precision_macro": 0.5,
-    "recall_macro": 0.5,
-    "f1_macro": 0.47593582887700536,
-    "confusion_matrix": [
-      [
-        5,
-        2
-      ],
-      [
-        5,
-        2
-      ]
-    ],
-    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      0.71      0.59         7\n        Real       0.50      0.29      0.36         7\n\n    accuracy                           0.50        14\n   macro avg       0.50      0.50      0.48        14\nweighted avg       0.50      0.50      0.48        14\n",
-    "prediction_seconds": 0.004348799999206676,
-    "prediction_ms_per_article": 0.3106285713719054
-  },
-  "external_headline_test": {
-    "accuracy": 0.5714285714285714,
-    "precision_macro": 0.5777777777777777,
-    "recall_macro": 0.5714285714285714,
-    "f1_macro": 0.5625,
-    "confusion_matrix": [
-      [
-        5,
-        2
-      ],
-      [
-        4,
-        3
-      ]
-    ],
-    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.56      0.71      0.62         7\n        Real       0.60      0.43      0.50         7\n\n    accuracy                           0.57        14\n   macro avg       0.58      0.57      0.56        14\nweighted avg       0.58      0.57      0.56        14\n",
-    "prediction_seconds": 0.0018631000002642395,
-    "prediction_ms_per_article": 0.13307857144744567
-  },
   "diagnostic": {
     "accuracy": 1.0,
     "precision_macro": 1.0,
@@ -615,296 +518,6 @@
     "prediction_seconds": 0.0014359999986481853,
     "prediction_ms_per_article": 0.7179999993240926
   },
-  "external_predictions": [
-    {
-      "id": "chandrayaan-real",
-      "split": "validation",
-      "topic": "chandrayaan",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "chandrayaan-fake",
-      "split": "validation",
-      "topic": "chandrayaan",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "pmvbry-portal-real",
-      "split": "validation",
-      "topic": "pmvbry-portal",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 0
-    },
-    {
-      "id": "pmvbry-portal-fake",
-      "split": "validation",
-      "topic": "pmvbry-portal",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "newspaper-survey-real",
-      "split": "validation",
-      "topic": "newspaper-survey",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "newspaper-survey-fake",
-      "split": "validation",
-      "topic": "newspaper-survey",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "train-drill-real",
-      "split": "validation",
-      "topic": "train-drill",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "train-drill-fake",
-      "split": "validation",
-      "topic": "train-drill",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "elephant-footage-real",
-      "split": "validation",
-      "topic": "elephant-footage",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "elephant-footage-fake",
-      "split": "validation",
-      "topic": "elephant-footage",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "banknotes-real",
-      "split": "validation",
-      "topic": "banknotes",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "banknotes-fake",
-      "split": "validation",
-      "topic": "banknotes",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "mrna-dna-real",
-      "split": "validation",
-      "topic": "mrna-dna",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "mrna-dna-fake",
-      "split": "validation",
-      "topic": "mrna-dna",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "starlink-vote-real",
-      "split": "validation",
-      "topic": "starlink-vote",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "starlink-vote-fake",
-      "split": "validation",
-      "topic": "starlink-vote",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 1
-    },
-    {
-      "id": "nonvoter-fine-real",
-      "split": "test",
-      "topic": "nonvoter-fine",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 1
-    },
-    {
-      "id": "nonvoter-fine-fake",
-      "split": "test",
-      "topic": "nonvoter-fine",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "candidate-votes-real",
-      "split": "test",
-      "topic": "candidate-votes",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "candidate-votes-fake",
-      "split": "test",
-      "topic": "candidate-votes",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "flood-location-real",
-      "split": "test",
-      "topic": "flood-location",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "flood-location-fake",
-      "split": "test",
-      "topic": "flood-location",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "nepal-protest-real",
-      "split": "test",
-      "topic": "nepal-protest",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "nepal-protest-fake",
-      "split": "test",
-      "topic": "nepal-protest",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "who-mandate-real",
-      "split": "test",
-      "topic": "who-mandate",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "who-mandate-fake",
-      "split": "test",
-      "topic": "who-mandate",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 1
-    },
-    {
-      "id": "disease-x-real",
-      "split": "test",
-      "topic": "disease-x",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 1
-    },
-    {
-      "id": "disease-x-fake",
-      "split": "test",
-      "topic": "disease-x",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 0
-    },
-    {
-      "id": "bengal-bangladesh-real",
-      "split": "test",
-      "topic": "bengal-bangladesh",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "bengal-bangladesh-fake",
-      "split": "test",
-      "topic": "bengal-bangladesh",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    },
-    {
-      "id": "who-pandemic-real",
-      "split": "diagnostic",
-      "topic": "who-pandemic",
-      "truth": 1,
-      "old_full": 0,
-      "new_full": 1,
-      "new_headline": 0
-    },
-    {
-      "id": "who-pandemic-fake",
-      "split": "diagnostic",
-      "topic": "who-pandemic",
-      "truth": 0,
-      "old_full": 0,
-      "new_full": 0,
-      "new_headline": 0
-    }
-  ],
   "reported_examples": {
     "user_chandrayaan_exact": {
       "text": "India successfully landed its Chandrayaan-3 spacecraft near the Moon's south polar region on August 23, 2023, becoming the fourth country to achieve a soft landing on the Moon.",
@@ -1085,5 +698,441 @@
       ]
     ]
   },
-  "warning": "A text-style classifier cannot verify facts or the provenance of images and videos. External evaluation is small and may not represent future news."
+  "warning": "Statistical text classification cannot verify factual claims. This existing classifier is uncalibrated; its label is a text-pattern guess, not a factual verdict.",
+  "historical_14_claim_audit": {
+    "external_before": {
+      "validation": {
+        "accuracy": 0.5,
+        "precision_macro": 0.25,
+        "recall_macro": 0.5,
+        "f1_macro": 0.3333333333333333,
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         8\n        Real       0.00      0.00      0.00         8\n\n    accuracy                           0.50        16\n   macro avg       0.25      0.50      0.33        16\nweighted avg       0.25      0.50      0.33        16\n",
+        "prediction_seconds": 0.0032721999996283557,
+        "prediction_ms_per_article": 0.20451249997677223
+      },
+      "test": {
+        "accuracy": 0.5,
+        "precision_macro": 0.25,
+        "recall_macro": 0.5,
+        "f1_macro": 0.3333333333333333,
+        "confusion_matrix": [
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         7\n        Real       0.00      0.00      0.00         7\n\n    accuracy                           0.50        14\n   macro avg       0.25      0.50      0.33        14\nweighted avg       0.25      0.50      0.33        14\n",
+        "prediction_seconds": 0.00304130000040459,
+        "prediction_ms_per_article": 0.21723571431461355
+      },
+      "diagnostic": {
+        "accuracy": 0.5,
+        "precision_macro": 0.25,
+        "recall_macro": 0.5,
+        "f1_macro": 0.3333333333333333,
+        "confusion_matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      1.00      0.67         1\n        Real       0.00      0.00      0.00         1\n\n    accuracy                           0.50         2\n   macro avg       0.25      0.50      0.33         2\nweighted avg       0.25      0.50      0.33         2\n",
+        "prediction_seconds": 0.0012986000001546927,
+        "prediction_ms_per_article": 0.6493000000773463
+      }
+    },
+    "external_test": {
+      "accuracy": 0.5,
+      "precision_macro": 0.5,
+      "recall_macro": 0.5,
+      "f1_macro": 0.47593582887700536,
+      "confusion_matrix": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.50      0.71      0.59         7\n        Real       0.50      0.29      0.36         7\n\n    accuracy                           0.50        14\n   macro avg       0.50      0.50      0.48        14\nweighted avg       0.50      0.50      0.48        14\n",
+      "prediction_seconds": 0.004348799999206676,
+      "prediction_ms_per_article": 0.3106285713719054
+    },
+    "external_headline_test": {
+      "accuracy": 0.5714285714285714,
+      "precision_macro": 0.5777777777777777,
+      "recall_macro": 0.5714285714285714,
+      "f1_macro": 0.5625,
+      "confusion_matrix": [
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.56      0.71      0.62         7\n        Real       0.60      0.43      0.50         7\n\n    accuracy                           0.57        14\n   macro avg       0.58      0.57      0.56        14\nweighted avg       0.58      0.57      0.56        14\n",
+      "prediction_seconds": 0.0018631000002642395,
+      "prediction_ms_per_article": 0.13307857144744567
+    },
+    "external_predictions": [
+      {
+        "id": "chandrayaan-real",
+        "split": "validation",
+        "topic": "chandrayaan",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "chandrayaan-fake",
+        "split": "validation",
+        "topic": "chandrayaan",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "pmvbry-portal-real",
+        "split": "validation",
+        "topic": "pmvbry-portal",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 0
+      },
+      {
+        "id": "pmvbry-portal-fake",
+        "split": "validation",
+        "topic": "pmvbry-portal",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "newspaper-survey-real",
+        "split": "validation",
+        "topic": "newspaper-survey",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "newspaper-survey-fake",
+        "split": "validation",
+        "topic": "newspaper-survey",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "train-drill-real",
+        "split": "validation",
+        "topic": "train-drill",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "train-drill-fake",
+        "split": "validation",
+        "topic": "train-drill",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "elephant-footage-real",
+        "split": "validation",
+        "topic": "elephant-footage",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "elephant-footage-fake",
+        "split": "validation",
+        "topic": "elephant-footage",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "banknotes-real",
+        "split": "validation",
+        "topic": "banknotes",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "banknotes-fake",
+        "split": "validation",
+        "topic": "banknotes",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "mrna-dna-real",
+        "split": "validation",
+        "topic": "mrna-dna",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "mrna-dna-fake",
+        "split": "validation",
+        "topic": "mrna-dna",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "starlink-vote-real",
+        "split": "validation",
+        "topic": "starlink-vote",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "starlink-vote-fake",
+        "split": "validation",
+        "topic": "starlink-vote",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 1
+      },
+      {
+        "id": "nonvoter-fine-real",
+        "split": "test",
+        "topic": "nonvoter-fine",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 1
+      },
+      {
+        "id": "nonvoter-fine-fake",
+        "split": "test",
+        "topic": "nonvoter-fine",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "candidate-votes-real",
+        "split": "test",
+        "topic": "candidate-votes",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "candidate-votes-fake",
+        "split": "test",
+        "topic": "candidate-votes",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "flood-location-real",
+        "split": "test",
+        "topic": "flood-location",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "flood-location-fake",
+        "split": "test",
+        "topic": "flood-location",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "nepal-protest-real",
+        "split": "test",
+        "topic": "nepal-protest",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "nepal-protest-fake",
+        "split": "test",
+        "topic": "nepal-protest",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "who-mandate-real",
+        "split": "test",
+        "topic": "who-mandate",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "who-mandate-fake",
+        "split": "test",
+        "topic": "who-mandate",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 1
+      },
+      {
+        "id": "disease-x-real",
+        "split": "test",
+        "topic": "disease-x",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 1
+      },
+      {
+        "id": "disease-x-fake",
+        "split": "test",
+        "topic": "disease-x",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 0
+      },
+      {
+        "id": "bengal-bangladesh-real",
+        "split": "test",
+        "topic": "bengal-bangladesh",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "bengal-bangladesh-fake",
+        "split": "test",
+        "topic": "bengal-bangladesh",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      },
+      {
+        "id": "who-pandemic-real",
+        "split": "diagnostic",
+        "topic": "who-pandemic",
+        "truth": 1,
+        "old_full": 0,
+        "new_full": 1,
+        "new_headline": 0
+      },
+      {
+        "id": "who-pandemic-fake",
+        "split": "diagnostic",
+        "topic": "who-pandemic",
+        "truth": 0,
+        "old_full": 0,
+        "new_full": 0,
+        "new_headline": 0
+      }
+    ]
+  },
+  "external_test": {
+    "accuracy": 0.7336956521739131,
+    "precision_macro": 0.7557207498383969,
+    "recall_macro": 0.7336956521739131,
+    "f1_macro": 0.7278353005101579,
+    "confusion_matrix": [
+      [
+        81,
+        11
+      ],
+      [
+        38,
+        54
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.68      0.88      0.77        92\n        Real       0.83      0.59      0.69        92\n\n    accuracy                           0.73       184\n   macro avg       0.76      0.73      0.73       184\nweighted avg       0.76      0.73      0.73       184\n",
+    "prediction_seconds": 0.25521329999901354,
+    "prediction_ms_per_article": 1.387028804342465
+  },
+  "internal_test": {
+    "accuracy": 0.9929151101378333,
+    "precision_macro": 0.9930269135941404,
+    "recall_macro": 0.9927187166615398,
+    "f1_macro": 0.9928690358896105,
+    "confusion_matrix": [
+      [
+        3542,
+        35
+      ],
+      [
+        20,
+        4166
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        Fake       0.99      0.99      0.99      3577\n        Real       0.99      1.00      0.99      4186\n\n    accuracy                           0.99      7763\n   macro avg       0.99      0.99      0.99      7763\nweighted avg       0.99      0.99      0.99      7763\n",
+    "prediction_seconds": 18.263240399995993,
+    "prediction_ms_per_article": 2.3526008501862674
+  },
+  "independent_evaluation": {
+    "collection": "Zenodo 22068587, 184 original full English articles",
+    "experimental_model": "Linear SVM",
+    "experimental_accuracy": 0.6739130434782609,
+    "experimental_f1_macro": 0.6720142602495545,
+    "experimental_selective_coverage": 0.7065217391304348,
+    "experimental_selective_accuracy_when_answered": 0.7153846153846154,
+    "release_decision": "Retain existing Passive Aggressive classifier: experimental candidate underperformed on reserved external articles."
+  }
 }
